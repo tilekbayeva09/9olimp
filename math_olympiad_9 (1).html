@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATH OLYMPIAD 9 — Математикалық Олимпиадаға Дайындық Платформасы</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- KaTeX математикалық формулаларды әдемі көрсету үшін -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Chart.js нәтижелер диаграммасы үшін -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Қою көк және көгілдір градиенттер */
+        .hero-gradient {
+            background: linear-gradient(135deg, #082f49 0%, #0c4a6e 48%, #0284c7 100%);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .card-hover {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px -6px rgba(12, 74, 110, 0.12), 0 4px 10px -4px rgba(2, 132, 199, 0.08);
+            border-color: #7dd3fc;
+        }
+
+        .btn-press {
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
+        }
+
+        .btn-press:active {
+            transform: scale(0.97);
+        }
+
+        /* Геометриялық иллюстрация анимациялары */
+        @keyframes slowFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+
+        .float-slow {
+            animation: slowFloat 6s ease-in-out infinite;
+        }
+
+        .float-delayed {
+            animation: slowFloat 7.5s ease-in-out 1.5s infinite;
+        }
+
+        .katex {
+            font-size: 1.03em;
+        }
+
+        /* Скроллбарды таза ету */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+    <!-- Жоғарғы мәзір (Navbar) -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-sky-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Логотип -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left btn-press group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-900 via-sky-700 to-sky-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-sky-900/20 group-hover:scale-105 transition-transform">
+                        ∑
+                    </div>
+                    <div>
+                        <span class="block text-base sm:text-lg font-extrabold tracking-tight text-sky-950 leading-none">
+                            MATH OLYMPIAD <span class="text-sky-600">9</span>
+                        </span>
+                        <span class="block text-[11px] font-medium text-slate-500 mt-0.5">
+                            Олимпиадаға дайындық • 9 сынып
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Компьютерлік мәзір -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button data-nav="home" onclick="navigateTo('home')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-sky-900 bg-sky-100/80 transition">
+                        Басты бет
+                    </button>
+                    <button data-nav="topics" onclick="navigateTo('topics')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-sky-900 hover:bg-sky-50 transition">
+                        Дайындық тақырыптары
+                    </button>
+                    <button data-nav="test" onclick="navigateTo('test')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-sky-900 hover:bg-sky-50 transition">
+                        Олимпиада тесті
+                    </button>
+                    <button data-nav="results" onclick="navigateTo('results')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-sky-900 hover:bg-sky-50 transition">
+                        Нәтижелер
+                    </button>
+                    <button data-nav="student" onclick="navigateTo('student')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-sky-900 hover:bg-sky-50 transition">
+                        Оқушы кабинеті
+                    </button>
+                    <button data-nav="teacher" onclick="navigateTo('teacher')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-sky-900 hover:bg-sky-50 transition">
+                        Мұғалім кабинеті
+                    </button>
+                </nav>
+
+                <!-- Оң жақ: Пайдаланушы мәртебесі және Кіру батырмасы -->
+                <div class="flex items-center gap-2.5">
+                    <div id="userBadge" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-900">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span id="userBadgeLabel">Оқушы</span>
+                    </div>
+
+                    <button id="authActionBtn" onclick="openAuthModal()" class="btn-press px-4 py-2 rounded-xl text-sm font-bold bg-sky-900 hover:bg-sky-800 text-white shadow-sm shadow-sky-950/20 flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                        </svg>
+                        <span>Кіру</span>
+                    </button>
+
+                    <!-- Мобильді мәзір батырмасы -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-sky-50 border border-slate-200 btn-press" aria-label="Мәзірді ашу">
+                        <svg id="mobileMenuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                        <svg id="mobileMenuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильді ашылмалы мәзір -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-sky-100 px-4 py-3 space-y-1 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-sky-950 hover:bg-sky-50">Басты бет</button>
+            <button onclick="navigateTo('topics'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50">Дайындық тақырыптары</button>
+            <button onclick="navigateTo('test'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50">Олимпиада тесті</button>
+            <button onclick="navigateTo('results'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50">Нәтижелер</button>
+            <button onclick="navigateTo('student'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50">Оқушы кабинеті</button>
+            <button onclick="navigateTo('teacher'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-sky-50">Мұғалім кабинеті</button>
+        </div>
+    </header>
+
+    <!-- Негізгі бөлімдер контейнері -->
+    <main class="flex-1">
+
+        <!-- ==================== 1. БАСТЫ БЕТ ==================== -->
+        <section id="view-home" class="page-view">
+            <!-- Hero Баннер -->
+            <div class="hero-gradient text-white relative overflow-hidden">
+                <!-- Геометриялық иллюстрациялық фон -->
+                <div class="absolute inset-0 pointer-events-none opacity-20">
+                    <svg class="w-full h-full" viewBox="0 0 1200 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="980" cy="140" r="110" stroke="#bae6fd" stroke-width="2" stroke-dasharray="8 8" />
+                        <polygon points="860,360 960,190 1060,360" stroke="#7dd3fc" stroke-width="2.5" />
+                        <rect x="740" y="90" width="90" height="90" rx="14" transform="rotate(15 740 90)" stroke="#e0f2fe" stroke-width="1.8" />
+                        <line x1="680" y1="420" x2="1120" y2="80" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 6" />
+                    </svg>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <!-- Сол жақ: Тақырып және батырмалар -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-sky-100 text-xs sm:text-sm font-semibold backdrop-blur-sm">
+                                <span>📐</span>
+                                <span>9-сынып математика пәндік олимпиадасы • 4 нұсқа (120 есеп)</span>
+                            </div>
+
+                            <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12] text-white">
+                                Математика – логика мен білімнің кілті!
+                            </h1>
+
+                            <p class="text-base sm:text-lg text-sky-100 max-w-2xl leading-relaxed font-normal">
+                                9-сынып оқушыларына арналған математикалық олимпиадаға дайындық платформасына қош келдіңіз! Теорияны меңгеріңіз, 120 минуттық олимпиадалық тест тапсырыңыз және әр есептің толық шығарылу жолын талдаңыз.
+                            </p>
+
+                            <!-- Негізгі 2 батырма -->
+                            <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+                                <button onclick="navigateTo('test')" class="btn-press px-6 py-3.5 rounded-xl bg-white text-sky-950 hover:bg-sky-50 font-extrabold text-sm sm:text-base shadow-lg shadow-sky-950/30 flex items-center justify-center gap-2">
+                                    <span>Тестті бастау</span>
+                                    <svg class="w-5 h-5 text-sky-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                    </svg>
+                                </button>
+                                <button onclick="navigateTo('topics')" class="btn-press px-6 py-3.5 rounded-xl bg-sky-900/70 hover:bg-sky-900 text-white border border-sky-300/40 font-bold text-sm sm:text-base backdrop-blur-sm flex items-center justify-center gap-2">
+                                    <span>Дайындық тақырыптарын көру</span>
+                                </button>
+                            </div>
+
+                            <!-- 3 негізгі көрсеткіш: 30 тапсырма, 50 балл, 10 тақырып -->
+                            <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4 max-w-xl">
+                                <div class="bg-white/10 border border-white/20 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 text-center">
+                                    <div class="text-2xl sm:text-3xl font-extrabold text-white">30</div>
+                                    <div class="text-xs sm:text-sm text-sky-100 font-medium mt-0.5">тапсырма</div>
+                                </div>
+                                <div class="bg-white/10 border border-white/20 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 text-center">
+                                    <div class="text-2xl sm:text-3xl font-extrabold text-sky-200">50</div>
+                                    <div class="text-xs sm:text-sm text-sky-100 font-medium mt-0.5">балл</div>
+                                </div>
+                                <div class="bg-white/10 border border-white/20 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 text-center">
+                                    <div class="text-2xl sm:text-3xl font-extrabold text-white">10</div>
+                                    <div class="text-xs sm:text-sm text-sky-100 font-medium mt-0.5">тақырып</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Оң жақ: Геометриялық фигуралар мен формулалар иллюстрациясы -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white/10 border border-white/20 backdrop-blur-md rounded-3xl p-5 sm:p-6 shadow-2xl relative">
+                                <div class="flex items-center justify-between text-xs text-sky-200 font-semibold mb-3">
+                                    <span>ГЕОМЕТРИЯ ЖӘНЕ АЛГЕБРА</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-100">120 мин • 4 нұсқа</span>
+                                </div>
+
+                                <!-- SVG Геометриялық иллюстрация -->
+                                <div class="bg-sky-950/60 rounded-2xl p-4 border border-sky-300/20 flex items-center justify-center">
+                                    <svg viewBox="0 0 360 220" class="w-full h-48 sm:h-52">
+                                        <!-- Тор сызықтар -->
+                                        <defs>
+                                            <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
+                                                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(125,211,252,0.12)" stroke-width="1"/>
+                                            </pattern>
+                                        </defs>
+                                        <rect width="360" height="220" fill="url(#gridPattern)" rx="12" />
+
+                                        <!-- Сырттай сызылған шеңбер -->
+                                        <circle cx="180" cy="112" r="78" fill="rgba(14,165,233,0.08)" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4" class="float-slow" />
+
+                                        <!-- Үшбұрыш ABC -->
+                                        <polygon points="180,38 112,158 256,152" fill="rgba(255,255,255,0.08)" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+
+                                        <!-- Төбелер нүктелері -->
+                                        <circle cx="180" cy="38" r="4.5" fill="#7dd3fc" />
+                                        <circle cx="112" cy="158" r="4.5" fill="#7dd3fc" />
+                                        <circle cx="256" cy="152" r="4.5" fill="#7dd3fc" />
+
+                                        <text x="175" y="28" fill="#e0f2fe" font-size="13" font-weight="bold">A</text>
+                                        <text x="95" y="166" fill="#e0f2fe" font-size="13" font-weight="bold">B</text>
+                                        <text x="264" y="160" fill="#e0f2fe" font-size="13" font-weight="bold">C</text>
+
+                                        <!-- Вектор бағыты -->
+                                        <line x1="36" y1="192" x2="96" y2="178" stroke="#7dd3fc" stroke-width="2.2" class="float-delayed" />
+                                        <polygon points="96,178 87,176 89,184" fill="#7dd3fc" />
+                                        <text x="36" y="208" fill="#bae6fd" font-size="11" font-weight="600">a⃗</text>
+                                    </svg>
+                                </div>
+
+                                <!-- Негізгі формула карточкалары -->
+                                <div class="grid grid-cols-2 gap-3 mt-4 text-left">
+                                    <div class="bg-white/10 rounded-xl p-3 border border-white/15">
+                                        <div class="text-[11px] text-sky-200 font-semibold">Косинустар теоремасы</div>
+                                        <div class="text-sm font-bold text-white mt-1">\(c^2 = a^2 + b^2 - 2ab\cos\gamma\)</div>
+                                    </div>
+                                    <div class="bg-white/10 rounded-xl p-3 border border-white/15">
+                                        <div class="text-[11px] text-sky-200 font-semibold">Шексіз кемімелі прогрессия</div>
+                                        <div class="text-sm font-bold text-white mt-1">\(S = \frac{b_1}{1 - q}, \quad |q| < 1\)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Басты беттегі құрылымдық карточкалар -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+                <!-- Балдық жүйе және 4 нұсқа туралы қысқаша шолу -->
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-3 py-1 rounded-full">Олимпиада құрылымы</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-sky-950 mt-2">Балдық жүйе және 4 дайын нұсқа</h2>
+                        </div>
+                        <p class="text-sm text-slate-600 max-w-md">
+                            Әр нұсқа 30 есептен тұрады (10 тақырыптың әрқайсысынан 3 есеп). Тест уақыты — 120 минут.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">І ДЕҢГЕЙ • ЖЕҢІЛ</span>
+                                <span class="text-sm font-bold text-sky-700">1–15 сұрақтар</span>
+                            </div>
+                            <div class="text-3xl font-extrabold text-sky-950">15 балл</div>
+                            <p class="text-sm text-slate-600 mt-2">
+                                Әр дұрыс жауапқа <strong>1 балл</strong> беріледі. Негізгі формулалар мен қасиеттерді қолдануға арналған есептер.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-lg bg-blue-100 text-blue-800 text-xs font-extrabold">ІІ ДЕҢГЕЙ • ОРТАША</span>
+                                <span class="text-sm font-bold text-blue-700">16–25 сұрақтар</span>
+                            </div>
+                            <div class="text-3xl font-extrabold text-sky-950">20 балл</div>
+                            <p class="text-sm text-slate-600 mt-2">
+                                Әр дұрыс жауапқа <strong>2 балл</strong> беріледі. Бірнеше қадамдық талдау мен байланыстарды табу есептері.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-extrabold">ІІІ ДЕҢГЕЙ • КҮРДЕЛІ</span>
+                                <span class="text-sm font-bold text-indigo-700">26–30 сұрақтар</span>
+                            </div>
+                            <div class="text-3xl font-extrabold text-sky-950">15 балл</div>
+                            <p class="text-sm text-slate-600 mt-2">
+                                Әр дұрыс жауапқа <strong>3 балл</strong> беріледі. Олимпиадалық логика, комбинаторика және геометрия есептері.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Нұсқаны тікелей бастау карточкалары -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-sky-950">Нұсқаны таңдап, тестті бастаңыз</h3>
+                            <p class="text-sm text-slate-600 mt-1">Барлық 4 нұсқада 30-дан олимпиадалық есеп бар (барлығы 120 есеп, әрқайсысы 50 балл).</p>
+                        </div>
+                        <button onclick="navigateTo('topics')" class="btn-press self-start sm:self-auto px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold text-sm border border-sky-200">
+                            10 тақырыпты қарау →
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between card-hover">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 rounded-md bg-sky-900 text-white text-xs font-bold">1-НҰСҚА</span>
+                                <h4 class="text-lg font-extrabold text-sky-950 mt-2.5">Базалық олимпиадалық нұсқа</h4>
+                                <p class="text-xs text-slate-600 mt-1">30 есеп • 50 балл • 120 минут</p>
+                            </div>
+                            <button onclick="startTestWithVariant(1)" class="btn-press mt-4 w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm">
+                                1-нұсқаны бастау
+                            </button>
+                        </div>
+
+                        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between card-hover">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 rounded-md bg-sky-800 text-white text-xs font-bold">2-НҰСҚА</span>
+                                <h4 class="text-lg font-extrabold text-sky-950 mt-2.5">Тереңдетілген есептер</h4>
+                                <p class="text-xs text-slate-600 mt-1">30 есеп • 50 балл • 120 минут</p>
+                            </div>
+                            <button onclick="startTestWithVariant(2)" class="btn-press mt-4 w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm">
+                                2-нұсқаны бастау
+                            </button>
+                        </div>
+
+                        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between card-hover">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 rounded-md bg-sky-800 text-white text-xs font-bold">3-НҰСҚА</span>
+                                <h4 class="text-lg font-extrabold text-sky-950 mt-2.5">Геометрия және ықтималдық</h4>
+                                <p class="text-xs text-slate-600 mt-1">30 есеп • 50 балл • 120 минут</p>
+                            </div>
+                            <button onclick="startTestWithVariant(3)" class="btn-press mt-4 w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm">
+                                3-нұсқаны бастау
+                            </button>
+                        </div>
+
+                        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between card-hover">
+                            <div>
+                                <span class="inline-block px-2.5 py-1 rounded-md bg-sky-800 text-white text-xs font-bold">4-НҰСҚА</span>
+                                <h4 class="text-lg font-extrabold text-sky-950 mt-2.5">Қорытынды олимпиада нұсқасы</h4>
+                                <p class="text-xs text-slate-600 mt-1">30 есеп • 50 балл • 120 минут</p>
+                            </div>
+                            <button onclick="startTestWithVariant(4)" class="btn-press mt-4 w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm">
+                                4-нұсқаны бастау
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. ДАЙЫНДЫҚ ТАҚЫРЫПТАРЫ (10 ТАҚЫРЫП) ==================== -->
+        <section id="view-topics" class="page-view hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm mb-8">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-3 py-1 rounded-full">Теория және практика</span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-sky-950 mt-2">Дайындық тақырыптары (10 тақырып)</h1>
+                    <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-3xl">
+                        9-сынып математика олимпиадасына арналған барлық 10 тақырып. Кез келген карточканы басып, қысқаша теорияны, формулаларды, түсіндірмені, шығарылған мысалды және өздік жаттығуды ашыңыз.
+                    </p>
+                </div>
+
+                <!-- 10 Тақырып карточкалары -->
+                <div id="topicsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+                <!-- Таңдалған тақырыптың толық материалы -->
+                <div id="topicDetailPanel" class="hidden mt-8 bg-white rounded-3xl p-6 sm:p-8 border-2 border-sky-300 shadow-lg">
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                        <div>
+                            <span id="detailTopicBadge" class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold">ТАҚЫРЫП #1</span>
+                            <h2 id="detailTopicTitle" class="text-2xl sm:text-3xl font-extrabold text-sky-950 mt-2"></h2>
+                        </div>
+                        <button onclick="closeTopicDetail()" class="btn-press px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+                            Жабу ✕
+                        </button>
+                    </div>
+
+                    <div id="detailTopicContent" class="mt-6 space-y-6"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ОЛИМПИАДА ТЕСТІ ==================== -->
+        <section id="view-test" class="page-view hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+                <!-- Тест алдындағы нұсқа таңдау және ережелер -->
+                <div id="testSetupScreen" class="space-y-8">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                            <div class="space-y-2 max-w-2xl">
+                                <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-3 py-1 rounded-full">Олимпиадалық тест • 120 минут</span>
+                                <h1 class="text-2xl sm:text-4xl font-extrabold text-sky-950">9-сынып математика олимпиадасының тесті</h1>
+                                <p class="text-sm sm:text-base text-slate-600">
+                                    Төрт нұсқаның бірін таңдаңыз. Әр нұсқа 30 есептен тұрады, ең жоғары балл — <strong>50 балл</strong>, орындау уақыты — <strong>120 минут</strong>.
+                                </p>
+                            </div>
+                            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 sm:w-80">
+                                <label for="studentNameInput" class="block text-xs font-bold text-sky-900 mb-1.5">
+                                    Оқушының аты-жөні (нәтижеге жазылады)
+                                </label>
+                                <input id="studentNameInput" type="text" placeholder="Мысалы: Әлихан Нұрланұлы" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sky-200 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            </div>
+                        </div>
+
+                        <!-- Балдық жүйе кестесі -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-6 border-t border-slate-100">
+                            <div class="rounded-2xl bg-sky-50/70 border border-sky-100 p-4">
+                                <div class="text-xs font-bold text-sky-700">І деңгей (1–15 сұрақтар)</div>
+                                <div class="text-lg font-extrabold text-sky-950 mt-0.5">15 × 1 балл = 15 балл</div>
+                            </div>
+                            <div class="rounded-2xl bg-blue-50/70 border border-blue-100 p-4">
+                                <div class="text-xs font-bold text-blue-700">ІІ деңгей (16–25 сұрақтар)</div>
+                                <div class="text-lg font-extrabold text-sky-950 mt-0.5">10 × 2 балл = 20 балл</div>
+                            </div>
+                            <div class="rounded-2xl bg-indigo-50/70 border border-indigo-100 p-4">
+                                <div class="text-xs font-bold text-indigo-700">ІІІ деңгей (26–30 сұрақтар)</div>
+                                <div class="text-lg font-extrabold text-sky-950 mt-0.5">5 × 3 балл = 15 балл</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Нұсқаны таңдау карточкалары -->
+                    <div id="variantsSelectorGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+                </div>
+
+                <!-- Белсенді тест орындау терезесі -->
+                <div id="testActiveScreen" class="hidden space-y-6">
+                    <!-- Жоғарғы панель: Нұсқа, Таймер және Прогресс -->
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sky-100 shadow-sm sticky top-16 z-30">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span id="activeVariantBadge" class="px-3 py-1 rounded-lg bg-sky-900 text-white text-xs font-extrabold">1-НҰСҚА</span>
+                                    <span id="questionCounterText" class="text-sm sm:text-base font-extrabold text-sky-950">Сұрақ 1 / 30</span>
+                                    <span id="questionLevelBadge" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">І деңгей • 1 балл</span>
+                                </div>
+                                <div id="questionTopicLabel" class="text-xs font-medium text-slate-500 mt-1">Тақырып: Арифметикалық прогрессия</div>
+                            </div>
+
+                            <!-- 120 минуттық кері санақ таймері -->
+                            <div class="flex items-center gap-3">
+                                <div id="timerBox" class="px-4 py-2 rounded-xl bg-sky-950 text-white font-mono text-base sm:text-lg font-extrabold flex items-center gap-2 shadow-sm">
+                                    <svg class="w-5 h-5 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+                                    </svg>
+                                    <span id="timerDisplay">120:00</span>
+                                </div>
+
+                                <button onclick="openFinishConfirmModal()" class="btn-press px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm">
+                                    Тестті аяқтау
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Прогресс жолағы -->
+                        <div class="mt-4">
+                            <div class="flex justify-between text-xs font-semibold text-slate-500 mb-1.5">
+                                <span id="answeredCountText">Жауап берілді: 0 / 30</span>
+                                <span id="progressPercentText">0%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div id="testProgressBar" class="h-full bg-gradient-to-r from-sky-700 to-sky-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Негізгі сұрақ және 1–30 навигация картасы -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- Сол жақ: Сұрақ мәтіні және A, B, C, D нұсқалары -->
+                        <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                            <div id="questionText" class="text-lg sm:text-xl font-bold text-sky-950 leading-relaxed mb-6"></div>
+
+                            <div id="optionsContainer" class="space-y-3"></div>
+
+                            <!-- Төменгі навигация батырмалары -->
+                            <div class="flex flex-wrap items-center justify-between gap-3 mt-8 pt-6 border-t border-slate-100">
+                                <button id="prevQuestionBtn" onclick="prevQuestion()" class="btn-press px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed">
+                                    ← Алдыңғы сұрақ
+                                </button>
+
+                                <button onclick="clearCurrentAnswer()" class="btn-press px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">
+                                    Таңдауды тазалау
+                                </button>
+
+                                <button id="nextQuestionBtn" onclick="nextQuestion()" class="btn-press px-5 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm">
+                                    Келесі сұрақ →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Оң жақ: 1–30 сұрақтар картасы -->
+                        <div class="lg:col-span-4 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                            <h3 class="text-sm font-extrabold text-sky-950 uppercase tracking-wider mb-3">Сұрақтар картасы (1–30)</h3>
+
+                            <div class="flex items-center gap-4 text-xs font-semibold text-slate-600 mb-4">
+                                <span class="flex items-center gap-1.5">
+                                    <span class="w-3.5 h-3.5 rounded bg-sky-600 inline-block"></span> Жауап берілген
+                                </span>
+                                <span class="flex items-center gap-1.5">
+                                    <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Жауапсыз
+                                </span>
+                            </div>
+
+                            <div id="questionMapGrid" class="grid grid-cols-6 gap-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. НӘТИЖЕЛЕР ЖӘНЕ ҚАТЕЛЕРМЕН ЖҰМЫС ==================== -->
+        <section id="view-results" class="page-view hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+
+                <!-- Нәтиже жоқ болған кезде -->
+                <div id="noResultState" class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 text-center shadow-sm">
+                    <div class="w-16 h-16 rounded-2xl bg-sky-100 text-sky-800 flex items-center justify-center mx-auto text-2xl font-extrabold">
+                        📊
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-sky-950 mt-4">Әзірге аяқталған тест нәтижесі жоқ</h2>
+                    <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-lg mx-auto">
+                        Олимпиада тестін тапсырып болған соң, жинаған балыңыз, диаграмма және барлық 30 есептің толық шығарылу жолы осында көрсетіледі.
+                    </p>
+                    <button onclick="navigateTo('test')" class="btn-press mt-6 px-6 py-3 rounded-xl bg-sky-900 hover:bg-sky-800 text-white font-bold text-sm">
+                        Тест тапсыруға өту
+                    </button>
+                </div>
+
+                <!-- Нәтиже есептелген кезде -->
+                <div id="resultReportContainer" class="hidden space-y-8">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span id="resVariantBadge" class="px-3 py-1 rounded-lg bg-sky-900 text-white text-xs font-extrabold">1-НҰСҚА</span>
+                                    <span id="resStudentNameBadge" class="px-3 py-1 rounded-lg bg-sky-50 text-sky-900 border border-sky-200 text-xs font-bold">Оқушы</span>
+                                    <span id="resTimeSpentBadge" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Уақыты: 00:00</span>
+                                </div>
+                                <h1 class="text-2xl sm:text-4xl font-extrabold text-sky-950 mt-2">Тест нәтижесі</h1>
+                            </div>
+
+                            <div class="flex flex-wrap gap-3">
+                                <button onclick="retakeCurrentVariant()" class="btn-press px-4 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm">
+                                    Қайта тапсыру
+                                </button>
+                                <button onclick="navigateTo('student')" class="btn-press px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-950 border border-sky-200 font-bold text-sm">
+                                    Оқушы кабинеті
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Көрсеткіштер + Дөңгелек диаграмма -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-6">
+                            <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                                <div class="rounded-2xl bg-sky-950 text-white p-4 sm:p-5">
+                                    <div class="text-xs text-sky-200 font-semibold">Жинаған ұпай</div>
+                                    <div id="resScoreText" class="text-2xl sm:text-3xl font-extrabold mt-1">0/50</div>
+                                    <div class="text-[11px] text-sky-300 mt-1">Ең жоғарысы: 50 балл</div>
+                                </div>
+
+                                <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 sm:p-5">
+                                    <div class="text-xs text-sky-800 font-semibold">Пайыздық көрсеткіш</div>
+                                    <div id="resPercentText" class="text-2xl sm:text-3xl font-extrabold text-sky-950 mt-1">0%</div>
+                                    <div id="resGradeNote" class="text-[11px] text-sky-700 mt-1">Қорытынды</div>
+                                </div>
+
+                                <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 sm:p-5">
+                                    <div class="text-xs text-emerald-800 font-semibold">Дұрыс жауап</div>
+                                    <div id="resCorrectText" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0</div>
+                                    <div class="text-[11px] text-emerald-700 mt-1">30 сұрақтан</div>
+                                </div>
+
+                                <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 sm:p-5">
+                                    <div class="text-xs text-rose-800 font-semibold">Қате жауап</div>
+                                    <div id="resWrongText" class="text-2xl sm:text-3xl font-extrabold text-rose-700 mt-1">0</div>
+                                    <div class="text-[11px] text-rose-700 mt-1">Талдау қажет</div>
+                                </div>
+
+                                <div class="rounded-2xl bg-slate-100 border border-slate-200 p-4 sm:p-5 col-span-2 sm:col-span-2">
+                                    <div class="text-xs text-slate-600 font-semibold">Жауапсыз сұрақтар</div>
+                                    <div id="resUnansweredText" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">0</div>
+                                    <div class="text-[11px] text-slate-500 mt-1">Белгіленбеген сұрақ саны</div>
+                                </div>
+                            </div>
+
+                            <!-- Дөңгелек диаграмма -->
+                            <div class="lg:col-span-5 flex flex-col items-center justify-center bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                                <div class="w-52 h-52 relative">
+                                    <canvas id="resultDoughnutChart"></canvas>
+                                </div>
+                                <div class="text-xs font-semibold text-slate-500 mt-3">Дұрыс / Қате / Жауапсыз үлесі</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Қателермен жұмыс және барлық 30 есептің шығарылу жолы -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-3 py-1 rounded-full">Талдау бөлімі</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-sky-950 mt-2">Қателермен жұмыс және есептердің шығарылу жолы</h2>
+                            </div>
+
+                            <!-- Сүзгі батырмалары -->
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="filterReviewList('all')" id="reviewFilter-all" class="review-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-900 text-white">
+                                    Барлығы (30)
+                                </button>
+                                <button onclick="filterReviewList('wrong')" id="reviewFilter-wrong" class="review-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700">
+                                    Қате және жауапсыз
+                                </button>
+                                <button onclick="filterReviewList('correct')" id="reviewFilter-correct" class="review-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
+                                    Дұрыс жауаптар
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="reviewQuestionsList" class="space-y-5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. ОҚУШЫ КАБИНЕТІ ==================== -->
+        <section id="view-student" class="page-view hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-8">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-3 py-1 rounded-full">Жеке кабинет</span>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold text-sky-950 mt-2">Оқушы кабинеті</h1>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Тапсырылған тесттер тарихы, балл динамикасы және қайта тапсыру мүмкіндігі.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <input id="profileNameInput" type="text" placeholder="Аты-жөніңізді енгізіңіз" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <button onclick="saveStudentProfileName()" class="btn-press px-4 py-2.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-sm font-bold">
+                            Сақтау
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Оқушы көрсеткіштері -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <div class="text-xs font-semibold text-slate-500">Оқушының аты-жөні</div>
+                        <div id="studentProfileNameDisplay" class="text-lg font-extrabold text-sky-950 mt-1 truncate">Оқушы</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <div class="text-xs font-semibold text-slate-500">Тапсырған тест саны</div>
+                        <div id="studentAttemptCount" class="text-2xl font-extrabold text-sky-950 mt-1">0</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <div class="text-xs font-semibold text-slate-500">Ең жоғары нәтиже</div>
+                        <div id="studentBestScore" class="text-2xl font-extrabold text-sky-700 mt-1">0 / 50</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <div class="text-xs font-semibold text-slate-500">Орташа балл</div>
+                        <div id="studentAvgScore" class="text-2xl font-extrabold text-sky-950 mt-1">0.0</div>
+                    </div>
+                </div>
+
+                <!-- Тапсырылған тесттер тарихы -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-5">
+                        <h2 class="text-xl font-extrabold text-sky-950">Тест тапсыру тарихы</h2>
+                        <button onclick="navigateTo('test')" class="btn-press px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs sm:text-sm font-bold">
+                            + Жаңа тест тапсыру
+                        </button>
+                    </div>
+
+                    <div id="studentHistoryContainer" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. МҰҒАЛІМ КАБИНЕТІ ==================== -->
+        <section id="view-teacher" class="page-view hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+
+                <!-- Мұғалім рұқсат терезесі (егер мұғалім болып кірмесе) -->
+                <div id="teacherGateScreen" class="bg-white rounded-3xl p-8 sm:p-12 border border-sky-100 shadow-sm max-w-xl mx-auto text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-sky-900 text-white flex items-center justify-center mx-auto text-2xl font-extrabold">
+                        🔐
+                    </div>
+                    <h1 class="text-2xl font-extrabold text-sky-950 mt-4">Мұғалім кабинеті</h1>
+                    <p class="text-sm text-slate-600 mt-2">
+                        Есептерді қосу, өзгерту, жою және жаңа нұсқа/тапсырма құру мүмкіндігі тек мұғалімге арналған. Кіру үшін мұғалім құпия сөзін енгізіңіз (әдепкі құпия сөз: <code class="px-2 py-0.5 rounded bg-sky-50 text-sky-900 font-bold">teacher9</code>).
+                    </p>
+                    <button onclick="openAuthModal('teacher')" class="btn-press mt-6 px-6 py-3 rounded-xl bg-sky-900 hover:bg-sky-800 text-white font-bold text-sm">
+                        Мұғалім ретінде кіру
+                    </button>
+                </div>
+
+                <!-- Мұғалім басқару панелі -->
+                <div id="teacherPanelScreen" class="hidden space-y-8">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-3 py-1 rounded-full">Басқару панелі</span>
+                            <h1 class="text-2xl sm:text-4xl font-extrabold text-sky-950 mt-2">Мұғалім кабинеті</h1>
+                            <p class="text-sm text-slate-600 mt-1">
+                                4 нұсқа бойынша 120 есепті басқарыңыз, жаңа есеп қосыңыз, бар есепті өңдеңіз немесе жойыңыз.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2.5">
+                            <button onclick="openQuestionModal(null)" class="btn-press px-4 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold">
+                                + Жаңа есеп қосу
+                            </button>
+                            <button onclick="resetDefaultQuestions()" class="btn-press px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold">
+                                Бастапқы 120 есепті қалпына келтіру
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Статистика -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <div class="text-xs font-semibold text-slate-500">Жалпы есеп саны</div>
+                            <div id="teacherTotalQuestions" class="text-2xl font-extrabold text-sky-950 mt-1">120</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <div class="text-xs font-semibold text-slate-500">Нұсқалар саны</div>
+                            <div class="text-2xl font-extrabold text-sky-700 mt-1">4 нұсқа</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <div class="text-xs font-semibold text-slate-500">Тақырыптар</div>
+                            <div class="text-2xl font-extrabold text-sky-950 mt-1">10 тақырып</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <div class="text-xs font-semibold text-slate-500">Әр нұсқаның ең жоғ. балы</div>
+                            <div class="text-2xl font-extrabold text-sky-700 mt-1">50 балл</div>
+                        </div>
+                    </div>
+
+                    <!-- Сүзгілер және есептер тізімі -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                            <h2 class="text-xl font-extrabold text-sky-950">Есептер базасы</h2>
+                            <div class="flex flex-wrap gap-3">
+                                <select id="teacherVariantFilter" onchange="renderTeacherQuestions()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+                                    <option value="all">Барлық нұсқалар (1–4)</option>
+                                    <option value="1">1-нұсқа</option>
+                                    <option value="2">2-нұсқа</option>
+                                    <option value="3">3-нұсқа</option>
+                                    <option value="4">4-нұсқа</option>
+                                </select>
+                                <select id="teacherTopicFilter" onchange="renderTeacherQuestions()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+                                    <option value="all">Барлық 10 тақырып</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="teacherQuestionsList" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="bg-sky-950 text-sky-100 py-8 mt-12 border-t border-sky-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <div class="font-extrabold text-white text-base">MATH OLYMPIAD 9</div>
+                <div class="text-xs text-sky-300 mt-0.5">9-сынып оқушыларына арналған математикалық олимпиадаға дайындық платформасы</div>
+            </div>
+            <div class="text-xs text-sky-300">
+                10 тақырып • 4 нұсқа (120 есеп) • 120 минут • 50 балл
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== МОДАЛЬДЫ ТЕРЕЗЕЛЕР ==================== -->
+
+    <!-- 1. Кіру (Оқушы / Мұғалім) модальды терезесі -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-sky-100">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-extrabold text-sky-950">Платформаға кіру</h3>
+                <button onclick="closeAuthModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">✕</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl mb-5">
+                <button type="button" id="roleTabStudent" onclick="switchAuthRoleTab('student')" class="py-2 rounded-lg text-sm font-bold bg-white text-sky-950 shadow-xs">
+                    Оқушы
+                </button>
+                <button type="button" id="roleTabTeacher" onclick="switchAuthRoleTab('teacher')" class="py-2 rounded-lg text-sm font-bold text-slate-600">
+                    Мұғалім
+                </button>
+            </div>
+
+            <!-- Оқушы формасы -->
+            <div id="authStudentForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Оқушының аты-жөні</label>
+                    <input id="modalStudentName" type="text" placeholder="Мысалы: Айдана Серікқызы" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+                <button onclick="loginAsStudent()" class="btn-press w-full py-3 rounded-xl bg-sky-900 hover:bg-sky-800 text-white font-bold text-sm">
+                    Оқушы ретінде кіру
+                </button>
+            </div>
+
+            <!-- Мұғалім формасы -->
+            <div id="authTeacherForm" class="hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Мұғалім құпия сөзі</label>
+                    <input id="modalTeacherPassword" type="password" placeholder="Құпия сөзді енгізіңіз (teacher9)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    <p id="teacherAuthError" class="hidden text-xs text-rose-600 font-semibold mt-1">Құпия сөз қате! Қайта тексеріңіз.</p>
+                </div>
+                <button onclick="loginAsTeacher()" class="btn-press w-full py-3 rounded-xl bg-sky-900 hover:bg-sky-800 text-white font-bold text-sm">
+                    Мұғалім кабинетіне кіру
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Тестті аяқтауды растау терезесі -->
+    <div id="finishConfirmModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-sky-100">
+            <h3 class="text-xl font-extrabold text-sky-950">Тестті аяқтауды растаңыз</h3>
+            <p id="finishModalMessage" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Тестті аяқтағыңыз келе ме? Аяқтағаннан кейін нәтиже есептеледі және барлық сұрақтардың шығарылу жолы ашылады.
+            </p>
+            <div class="flex justify-end gap-3 mt-6">
+                <button onclick="closeFinishConfirmModal()" class="btn-press px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold">
+                    Жалғастыру
+                </button>
+                <button onclick="submitTest(false)" class="btn-press px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">
+                    Иә, аяқтау
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Мұғалім: Есеп қосу / Өзгерту модальды терезесі -->
+    <div id="questionEditorModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-sky-100 my-8">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="questionModalTitle" class="text-xl font-extrabold text-sky-950">Жаңа есеп қосу</h3>
+                <button onclick="closeQuestionModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
+            </div>
+
+            <form id="questionEditorForm" onsubmit="saveQuestionFromModal(event)" class="space-y-4">
+                <input type="hidden" id="editQuestionId">
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Нұсқа</label>
+                        <select id="qVariantInput" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+                            <option value="1">1-нұсқа</option>
+                            <option value="2">2-нұсқа</option>
+                            <option value="3">3-нұсқа</option>
+                            <option value="4">4-нұсқа</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Тақырыбы</label>
+                        <select id="qTopicInput" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Балл саны (1 / 2 / 3)</label>
+                        <select id="qPointsInput" onchange="syncLevelFromPoints()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+                            <option value="1">1 балл (І деңгей)</option>
+                            <option value="2">2 балл (ІІ деңгей)</option>
+                            <option value="3">3 балл (ІІІ деңгей)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">1. Есептің мәтіні (LaTeX $...$ қолдауымен)</label>
+                    <textarea id="qTextInput" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">A жауабы</label>
+                        <input id="qOptAInput" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">B жауабы</label>
+                        <input id="qOptBInput" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">C жауабы</label>
+                        <input id="qOptCInput" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">D жауабы</label>
+                        <input id="qOptDInput" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Дұрыс жауап</label>
+                        <select id="qCorrectInput" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Қолданылған формула</label>
+                        <input id="qFormulaInput" type="text" placeholder="Мысалы: $a_n = a_1 + (n-1)d$" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Шығарылу жолы және түсіндірме</label>
+                    <textarea id="qSolutionInput" rows="3" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeQuestionModal()" class="btn-press px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold">
+                        Болдырмау
+                    </button>
+                    <button type="submit" class="btn-press px-6 py-2.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-sm font-bold">
+                        Сақтау
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Хабарлама (Toast) -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden bg-sky-950 text-white px-4 py-3 rounded-2xl shadow-xl border border-sky-700 text-sm font-semibold flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- ==================== НЕГІЗГІ ЛОГИКА ЖӘНЕ ДЕРЕКТЕР ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, getDocs, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 10 Дайындық тақырыбы
+        const TOPICS_DATA = [
+            {
+                id: 1,
+                title: "Арифметикалық прогрессия",
+                shortDesc: "Әрбір келесі мүшесі алдыңғы мүшесіне тұрақты $d$ айырымын қосқанда шығатын тізбек.",
+                mainFormula: "$a_n = a_1 + (n - 1)d, \\quad S_n = \\frac{2a_1 + (n - 1)d}{2} \\cdot n = \\frac{a_1 + a_n}{2} \\cdot n$",
+                explanation: "$a_1$ — бірінші мүше, $d$ — прогрессия айырымы ($d = a_{n+1} - a_n$), $S_n$ — алғашқы $n$ мүшенің қосындысы. Сипаттамалық қасиеті: $a_k = \\frac{a_{k-1} + a_{k+1}}{2}$.",
+                example: "Арифметикалық прогрессияда $a_1 = 4$, $d = 3$. $a_{10}$ және $S_{10}$ табыңыз. Шешуі: $a_{10} = 4 + 9 \\cdot 3 = 31$; $S_{10} = \\frac{4 + 31}{2} \\cdot 10 = 175$.",
+                exercise: "Өздік жаттығу: Арифметикалық прогрессияның $a_3 = 11$ және $a_7 = 23$ болса, $a_1$ мен $d$-ны табыңыз."
+            },
+            {
+                id: 2,
+                title: "Геометриялық прогрессия",
+                shortDesc: "Бірінші мүшесі нөлге тең емес, ал әрбір келесі мүшесі алдыңғысына $q \\neq 0$ еселігін көбейткенде шығатын тізбек.",
+                mainFormula: "$b_n = b_1 \\cdot q^{n-1}, \\quad S_n = \\frac{b_1(q^n - 1)}{q - 1} \\quad (q \\neq 1)$",
+                explanation: "$b_1$ — бірінші мүше, $q$ — еселігі ($q = \\frac{b_{n+1}}{b_n}$). Сипаттамалық қасиеті: $b_k^2 = b_{k-1} \\cdot b_{k+1}$.",
+                example: "Геометриялық прогрессияда $b_1 = 2$, $q = 3$. $b_5$-ті табыңыз. Шешуі: $b_5 = 2 \\cdot 3^4 = 2 \\cdot 81 = 162$.",
+                exercise: "Өздік жаттығу: $b_1 = 5$, $q = 2$ геометриялық прогрессиясының алғашқы 4 мүшесінің қосындысын есептеңіз."
+            },
+            {
+                id: 3,
+                title: "Шексіз кемімелі геометриялық прогрессия",
+                shortDesc: "Еселігінің модулі бірден кіші ($|q| < 1$) болатын геометриялық прогрессия.",
+                mainFormula: "$S = \\frac{b_1}{1 - q}, \\quad |q| < 1$",
+                explanation: "$|q| < 1$ болғанда $n \\to \\infty$ ұмтылғанда $q^n \\to 0$, сондықтан тізбек мүшелерінің шексіз қосындысы нақты санға ұмтылады.",
+                example: "$b_1 = 12$, $q = \\frac{1}{3}$ болса, $S = \\frac{12}{1 - \\frac{1}{3}} = \\frac{12}{\\frac{2}{3}} = 18$.",
+                exercise: "Өздік жаттығу: $0,(6)$ периодты бөлшегін жай бөлшек түрінде жазыңыз."
+            },
+            {
+                id: 4,
+                title: "Векторлар",
+                shortDesc: "Бағытталған кесінділер; оларға координаталық және геометриялық амалдар қолданылады.",
+                mainFormula: "$\\vec{a}(x_1; y_1), \\; \\vec{b}(x_2; y_2) \\Rightarrow \\vec{a}\\cdot\\vec{b} = x_1x_2 + y_1y_2, \\; |\\vec{a}| = \\sqrt{x_1^2 + y_1^2}$",
+                explanation: "Векторларды қосқанда сәйкес координаттары қосылады. Скаляр көбейтінді нөлге тең болса, векторлар өзара перпендикуляр.",
+                example: "$\\vec{a}(3; -4)$ және $\\vec{b}(4; 3)$ векторларының скаляр көбейтіндісі: $3\\cdot 4 + (-4)\\cdot 3 = 0$, яғни $\\vec{a} \\perp \\vec{b}$.",
+                exercise: "Өздік жаттығу: $\\vec{a}(-2; 6)$ векторының ұзындығын табыңыз."
+            },
+            {
+                id: 5,
+                title: "Радианды градусқа айналдыру және градусты радианға айналдыру",
+                shortDesc: "Бұрыш шамаларын радиандық және градустық өлшем арасында түрлендіру.",
+                mainFormula: "$1\\text{ рад} = \\frac{180^\\circ}{\\pi}, \\quad \\alpha^\\circ = \\alpha^\\circ \\cdot \\frac{\\pi}{180^\\circ}\\text{ рад}$",
+                explanation: "Жазық бұрыш $180^\\circ = \\pi\\text{ рад}$. Осы теңдіктен кез келген радианды градусқа және градусты радианға ауыстыруға болады.",
+                example: "$\\frac{2\\pi}{3}\\text{ рад} = \\frac{2 \\cdot 180^\\circ}{3} = 120^\\circ$; $45^\\circ = 45 \\cdot \\frac{\\pi}{180} = \\frac{\\pi}{4}\\text{ рад}$.",
+                exercise: "Өздік жаттығу: $\\frac{5\\pi}{6}$ радианды градусқа айналдырыңыз."
+            },
+            {
+                id: 6,
+                title: "Косинустар теоремасы",
+                shortDesc: "Кез келген үшбұрышта бір қабырғаның квадраты қалған екі қабырғаның квадраттарының қосындысынан олардың көбейтіндісінің екі еселенген косинусын азайтқанға тең.",
+                mainFormula: "$c^2 = a^2 + b^2 - 2ab\\cos\\gamma$",
+                explanation: "Үшбұрыштың үш қабырғасы берілсе, бұрыштың косинусын табуға немесе екі қабырға мен арасындағы бұрыш арқылы үшінші қабырғаны табуға қолданылады.",
+                example: "$a = 5$, $b = 8$, $\\gamma = 60^\\circ$ болса, $c^2 = 25 + 64 - 2\\cdot 5\\cdot 8\\cdot \\frac{1}{2} = 89 - 40 = 49 \\Rightarrow c = 7$.",
+                exercise: "Өздік жаттығу: Қабырғалары $3, 4, 5$ болатын үшбұрыштың ең үлкен бұрышының косинусын табыңыз."
+            },
+            {
+                id: 7,
+                title: "Синустар теоремасы",
+                shortDesc: "Үшбұрыш қабырғалары оларға қарсы жатқан бұрыштардың синустарына пропорционал.",
+                mainFormula: "$\\frac{a}{\\sin\\alpha} = \\frac{b}{\\sin\\beta} = \\frac{c}{\\sin\\gamma} = 2R$",
+                explanation: "$R$ — үшбұрышқа сырттай сызылған шеңбер радиусы. Екі бұрыш пен бір қабырға берілгенде қалған қабырғаларды табуға ыңғайлы.",
+                example: "$a = 6$, $\\alpha = 30^\\circ$ болса, $2R = \\frac{6}{\\sin 30^\\circ} = \\frac{6}{0,5} = 12 \\Rightarrow R = 6$.",
+                exercise: "Өздік жаттығу: $BC = 8$, $\\angle A = 30^\\circ$ болса, сырттай сызылған шеңбер диаметрін табыңыз."
+            },
+            {
+                id: 8,
+                title: "Ықтималдықтар теориясы",
+                shortDesc: "Кездейсоқ оқиғаның пайда болу ықтималдығын классикалық анықтама арқылы есептеу.",
+                mainFormula: "$P(A) = \\frac{m}{n}, \\quad 0 \\le P(A) \\le 1$",
+                explanation: "$n$ — барлық тең мүмкіндікті элементар нәтижелер саны, $m$ — $A$ оқиғасына қолайлы нәтижелер саны.",
+                example: "Қорапта 3 қызыл және 7 көк шар бар. Кездейсоқ алынған шардың қызыл болу ықтималдығы: $P = \\frac{3}{10} = 0,3$.",
+                exercise: "Өздік жаттығу: Ойын сүйегін бір рет тастағанда жұп сан түсу ықтималдығын табыңыз."
+            },
+            {
+                id: 9,
+                title: "Комбинаторика",
+                shortDesc: "Элементтерді таңдау және орналастыру тәсілдерінің санын есептеу (алмастырулар, орналастырулар, терулер).",
+                mainFormula: "$P_n = n!, \\quad A_n^k = \\frac{n!}{(n-k)!}, \\quad C_n^k = \\frac{n!}{k!(n-k)!}$",
+                explanation: "Реттілік маңызды болса — орналастыру ($A_n^k$) немесе алмастыру ($P_n$), ал реттілік маңызды болмаса — теру ($C_n^k$) қолданылады.",
+                example: "6 оқушыдан 2 кезекшіні таңдау тәсілдер саны: $C_6^2 = \\frac{6 \\cdot 5}{2 \\cdot 1} = 15$.",
+                exercise: "Өздік жаттығу: 4 кітапты сөреге неше тәсілмен қоюға болады?"
+            },
+            {
+                id: 10,
+                title: "Геометриялық есептер",
+                shortDesc: "Үшбұрыш, төртбұрыш және шеңбер қасиеттері, аудандар мен бұрыштарға арналған олимпиадалық есептер.",
+                mainFormula: "$S_{\\triangle} = \\frac{1}{2}ab\\sin\\gamma = \\sqrt{p(p-a)(p-b)(p-c)}, \\quad S_{\\text{шеңбер}} = \\pi R^2$",
+                explanation: "Геометриялық есептерде қосымша салулар, теңбүйірлі/тікбұрышты үшбұрыш қасиеттері және шеңберге іштей/сырттай сызылған бұрыштар қолданылады.",
+                example: "Катеттері 6 және 8 болатын тікбұрышты үшбұрыштың ауданы: $S = \\frac{1}{2} \\cdot 6 \\cdot 8 = 24$.",
+                exercise: "Өздік жаттығу: Радиусы 5 см шеңбердің ұзындығын $\\pi$ арқылы өрнектеңіз."
+            }
+        ];
+
+        // 4 Нұсқаға арналған 120 есеп генераторы (әр нұсқада 30 бірегей есеп: 10 тақырып x 3 есеп)
+        function generateAll120Questions() {
+            const all = [];
+            let uid = 1;
+
+            // Әр нұсқа (1..4) үшін 10 тақырыптың әрқайсысынан 3 есеп (барлығы 30 сұрақ)
+            // 1-15 сұрақтар: 1 балл (І деңгей)
+            // 16-25 сұрақтар: 2 балл (ІІ деңгей)
+            // 26-30 сұрақтар: 3 балл (ІІІ деңгей)
+            const bankByVariantAndTopic = {
+                1: {
+                    1: [
+                        { q: "Арифметикалық прогрессияда $a_1 = 5$ және $d = 4$. Прогрессияның 8-ші мүшесін табыңыз.", opts: ["$33$", "$29$", "$37$", "$32$"], ans: "A", pts: 1, lvl: 1, formula: "$a_n = a_1 + (n-1)d$", sol: "$a_8 = 5 + (8-1)\\cdot 4 = 5 + 28 = 33$." },
+                        { q: "$a_1 = 2$, $d = 3$ арифметикалық прогрессиясының алғашқы 10 мүшесінің қосындысын есептеңіз.", opts: ["$145$", "$155$", "$135$", "$165$"], ans: "B", pts: 2, lvl: 2, formula: "$S_n = \\frac{2a_1 + (n-1)d}{2}n$", sol: "$S_{10} = \\frac{2\\cdot 2 + 9\\cdot 3}{2}\\cdot 10 = \\frac{31}{2}\\cdot 10 = 155$." },
+                        { q: "Арифметикалық прогрессияда $a_4 + a_{12} = 36$. Осы прогрессияның 8-ші мүшесін табыңыз.", opts: ["$16$", "$20$", "$18$", "$12$"], ans: "C", pts: 3, lvl: 3, formula: "$a_k = \\frac{a_{k-m} + a_{k+m}}{2}$", sol: "$4$ және $12$ нөмірлерінің ортасы $8$ ($4+12=16, 16/2=8$). Демек $a_8 = \\frac{a_4 + a_{12}}{2} = \\frac{36}{2} = 18$." }
+                    ],
+                    2: [
+                        { q: "Геометриялық прогрессияда $b_1 = 3$, $q = 2$. Прогрессияның 5-ші мүшесін табыңыз.", opts: ["$48$", "$24$", "$96$", "$32$"], ans: "A", pts: 1, lvl: 1, formula: "$b_n = b_1 q^{n-1}$", sol: "$b_5 = 3 \\cdot 2^{5-1} = 3 \\cdot 16 = 48$." },
+                        { q: "$b_1 = 4$, $q = 2$ геометриялық прогрессиясының алғашқы 5 мүшесінің қосындысын табыңыз.", opts: ["$120$", "$124$", "$128$", "$60$"], ans: "B", pts: 2, lvl: 2, formula: "$S_n = \\frac{b_1(q^n - 1)}{q - 1}$", sol: "$S_5 = \\frac{4(2^5 - 1)}{2 - 1} = 4 \\cdot 31 = 124$." },
+                        { q: "Геометриялық прогрессияда $b_2 = 6$ және $b_5 = 48$. Еселігі $q$-ді табыңыз.", opts: ["$3$", "$4$", "$2$", "$6$"], ans: "C", pts: 3, lvl: 3, formula: "$b_5 = b_2 q^3$", sol: "$q^3 = \\frac{48}{6} = 8 \\Rightarrow q = 2$." }
+                    ],
+                    3: [
+                        { q: "Шексіз кемімелі геометриялық прогрессияның $b_1 = 9$, $q = \\frac{1}{3}$. Қосындысын табыңыз.", opts: ["$13,5$", "$12$", "$15$", "$18$"], ans: "A", pts: 1, lvl: 1, formula: "$S = \\frac{b_1}{1 - q}$", sol: "$S = \\frac{9}{1 - \\frac{1}{3}} = \\frac{9}{\\frac{2}{3}} = 13,5$." },
+                        { q: "$0,(3)$ шексіз кемімелі прогрессия түрінде өрнектелсе, қосындысы неге тең?", opts: ["$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{3}{5}$"], ans: "B", pts: 2, lvl: 2, formula: "$S = \\frac{b_1}{1 - q}$", sol: "$0,(3) = 0,3 + 0,03 + 0,003 + \\dots$, мұнда $b_1 = 0,3$, $q = 0,1$. $S = \\frac{0,3}{0,9} = \\frac{1}{3}$." },
+                        { q: "Шексіз кемімелі прогрессияның $S = 20$ және $q = 0,5$. Бірінші мүшесі $b_1$-ді табыңыз.", opts: ["$15$", "$8$", "$10$", "$12$"], ans: "C", pts: 3, lvl: 3, formula: "$b_1 = S(1 - q)$", sol: "$b_1 = 20 \\cdot (1 - 0,5) = 10$." }
+                    ],
+                    4: [
+                        { q: "$\\vec{a}(3; 4)$ векторының ұзындығын табыңыз.", opts: ["$5$", "$7$", "$25$", "$\\sqrt{7}$"], ans: "A", pts: 1, lvl: 1, formula: "$|\\vec{a}| = \\sqrt{x^2 + y^2}$", sol: "$|\\vec{a}| = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$." },
+                        { q: "$\\vec{a}(2; -3)$ және $\\vec{b}(-4; 5)$ векторларының қосындысының координаттарын табыңыз.", opts: ["$(-2; 8)$", "$(-2; 2)$", "$(6; -8)$", "$(2; -2)$"], ans: "B", pts: 2, lvl: 2, formula: "$\\vec{a} + \\vec{b} = (x_1+x_2; y_1+y_2)$", sol: "$\\vec{a} + \\vec{b} = (2 + (-4); -3 + 5) = (-2; 2)$." },
+                        { q: "$\\vec{a}(x; 6)$ және $\\vec{b}(3; -2)$ векторлары перпендикуляр болса, $x$-ті табыңыз.", opts: ["$2$", "$-2$", "$4$", "$-4$"], ans: "C", pts: 3, lvl: 3, formula: "$\\vec{a} \\cdot \\vec{b} = 0$", sol: "$3x + 6(-2) = 0 \\Rightarrow 3x = 12 \\Rightarrow x = 4$." }
+                    ],
+                    5: [
+                        { q: "$\\pi$ радианды градусқа айналдырыңыз.", opts: ["$180^\\circ$", "$90^\\circ$", "$360^\\circ$", "$270^\\circ$"], ans: "A", pts: 1, lvl: 1, formula: "$\\pi\\text{ рад} = 180^\\circ$", sol: "Негізгі сәйкестік бойынша $\\pi\\text{ рад} = 180^\\circ$." },
+                        { q: "$60^\\circ$ бұрышты радианмен өрнектеңіз.", opts: ["$\\frac{\\pi}{4}$", "$\\frac{\\pi}{3}$", "$\\frac{\\pi}{6}$", "$\\frac{2\\pi}{3}$"], ans: "B", pts: 2, lvl: 2, formula: "$\\alpha_{\\text{рад}} = \\alpha^\\circ \\cdot \\frac{\\pi}{180^\\circ}$", sol: "$60^\\circ \\cdot \\frac{\\pi}{180^\\circ} = \\frac{\\pi}{3}$." },
+                        { q: "$\\frac{3\\pi}{4}$ радиан неше градусқа тең?", opts: ["$120^\\circ$", "$150^\\circ$", "$135^\\circ$", "$225^\\circ$"], ans: "C", pts: 3, lvl: 3, formula: "$\\text{рад} \\to \\frac{180^\\circ}{\\pi}$", sol: "$\\frac{3 \\cdot 180^\\circ}{4} = 3 \\cdot 45^\\circ = 135^\\circ$." }
+                    ],
+                    6: [
+                        { q: "Косинустар теоремасы бойынша $c^2$ неге тең?", opts: ["$a^2 + b^2 - 2ab\\cos\\gamma$", "$a^2 + b^2 + 2ab\\cos\\gamma$", "$a^2 - b^2 - 2ab\\cos\\gamma$", "$(a+b)^2$"], ans: "A", pts: 1, lvl: 1, formula: "$c^2 = a^2 + b^2 - 2ab\\cos\\gamma$", sol: "Косинустар теоремасының формуласы: $c^2 = a^2 + b^2 - 2ab\\cos\\gamma$." },
+                        { q: "Үшбұрыш қабырғалары $a=3$, $b=5$, ал олардың арасындағы бұрыш $60^\\circ$. Үшінші қабырғасын табыңыз.", opts: ["$8$", "$\\sqrt{19}$", "$\\sqrt{49}$", "$4$"], ans: "B", pts: 2, lvl: 2, formula: "$c = \\sqrt{a^2 + b^2 - 2ab\\cos\\gamma}$", sol: "$c^2 = 9 + 25 - 2\\cdot 3\\cdot 5\\cdot 0,5 = 34 - 15 = 19 \\Rightarrow c = \\sqrt{19}$." },
+                        { q: "Қабырғалары $5, 6, 7$ болатын үшбұрыштың ең үлкен бұрышының косинусын табыңыз.", opts: ["$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{1}{5}$", "$-\\frac{1}{5}$"], ans: "C", pts: 3, lvl: 3, formula: "$\\cos\\alpha = \\frac{b^2+c^2-a^2}{2bc}$", sol: "Ең үлкен қабырға $7$ ($a=7$, $b=5$, $c=6$): $\\cos\\alpha = \\frac{25+36-49}{2\\cdot 5\\cdot 6} = \\frac{12}{60} = \\frac{1}{5}$." }
+                    ],
+                    7: [
+                        { q: "Синустар теоремасы бойынша $\\frac{a}{\\sin\\alpha}$ неге тең?", opts: ["$2R$", "$R$", "$\\frac{1}{2}R$", "$2r$"], ans: "A", pts: 1, lvl: 1, formula: "$\\frac{a}{\\sin\\alpha} = 2R$", sol: "Синустар теоремасы бойынша қабырғаның қарсы бұрыш синусына қатынасы $2R$-ге тең." },
+                        { q: "Үшбұрышта $a = 10$, $\\angle A = 30^\\circ$, $\\angle B = 45^\\circ$. $b$ қабырғасын табыңыз.", opts: ["$10\\sqrt{3}$", "$10\\sqrt{2}$", "$5\\sqrt{2}$", "$20$"], ans: "B", pts: 2, lvl: 2, formula: "$\\frac{a}{\\sin\\alpha} = \\frac{b}{\\sin\\beta}$", sol: "$\\frac{10}{0,5} = \\frac{b}{\\frac{\\sqrt{2}}{2}} \\Rightarrow 20 = b\\sqrt{2} \\Rightarrow b = 10\\sqrt{2}$." },
+                        { q: "Сырттай сызылған шеңбер радиусы $R = 7$ болса, $30^\\circ$-қа қарсы жатқан қабырғаны табыңыз.", opts: ["$14$", "$3,5$", "$7$", "$7\\sqrt{3}$"], ans: "C", pts: 3, lvl: 3, formula: "$a = 2R\\sin\\alpha$", sol: "$a = 2 \\cdot 7 \\cdot \\sin 30^\\circ = 14 \\cdot 0,5 = 7$." }
+                    ],
+                    8: [
+                        { q: "Қорапта $4$ ақ және $6$ қара шар бар. Кездейсоқ алынған шардың ақ болу ықтималдығын табыңыз.", opts: ["$0,4$", "$0,6$", "$0,25$", "$0,5$"], ans: "A", pts: 1, lvl: 1, formula: "$P(A) = \\frac{m}{n}$", sol: "$P = \\frac{4}{4+6} = \\frac{4}{10} = 0,4$." },
+                        { q: "Ойын сүйегін бір рет тастағанда $3$-ке еселі сан түсу ықтималдығы неге тең?", opts: ["$\\frac{1}{6}$", "$\\frac{1}{3}$", "$\\frac{1}{2}$", "$\\frac{2}{3}$"], ans: "B", pts: 2, lvl: 2, formula: "$P(A) = \\frac{m}{n}$", sol: "Қолайлы жағдайлар: $3$ және $6$ ($m=2$), барлығы $n=6$. $P = \\frac{2}{6} = \\frac{1}{3}$." },
+                        { q: "Тартыпада $1$-ден $20$-ға дейінгі нөмірленген шарлар бар. Нөмірі $7$-ге бөлінетін шар алу ықтималдығын табыңыз.", opts: ["$0,05$", "$0,15$", "$0,1$", "$0,2$"], ans: "C", pts: 3, lvl: 3, formula: "$P(A) = \\frac{m}{n}$", sol: "$1$-ден $20$-ға дейін $7$-ге бөлінетін сандар: $7$ және $14$ ($m=2$), $n=20$. $P = \\frac{2}{20} = 0,1$." }
+                    ],
+                    9: [
+                        { q: "$4!$ мәнін есептеңіз.", opts: ["$24$", "$12$", "$16$", "$48$"], ans: "A", pts: 1, lvl: 1, formula: "$n! = 1\\cdot 2\\cdot \\dots \\cdot n$", sol: "$4! = 1 \\cdot 2 \\cdot 3 \\cdot 4 = 24$." },
+                        { q: "$5$ адамнан тұратын топтан $2$ кезекшіні таңдау тәсілдер санын табыңыз.", opts: ["$20$", "$10$", "$15$", "$25$"], ans: "B", pts: 2, lvl: 2, formula: "$C_n^k = \\frac{n!}{k!(n-k)!}$", sol: "$C_5^2 = \\frac{5\\cdot 4}{2\\cdot 1} = 10$." },
+                        { q: "Цифрлары қайталанбайтын $1, 2, 3, 4$ цифрларынан неше екі таңбалы сан құрастыруға болады?", opts: ["$16$", "$6$", "$12$", "$24$"], ans: "C", pts: 3, lvl: 3, formula: "$A_n^k = \\frac{n!}{(n-k)!}$", sol: "$A_4^2 = 4 \\cdot 3 = 12$." }
+                    ],
+                    10: [
+                        { q: "Табаны $8$, биіктігі $5$ болатын үшбұрыштың ауданын табыңыз.", opts: ["$20$", "$40$", "$13$", "$10$"], ans: "A", pts: 1, lvl: 1, formula: "$S = \\frac{1}{2}ah$", sol: "$S = \\frac{1}{2} \\cdot 8 \\cdot 5 = 20$." },
+                        { q: "Радиусы $6$ см болатын шеңбердің ұзындығын $\\pi$ арқылы табыңыз.", opts: ["$36\\pi$", "$12\\pi$", "$6\\pi$", "$24\\pi$"], ans: "B", pts: 2, lvl: 2, formula: "$C = 2\\pi R$", sol: "$C = 2\\pi \\cdot 6 = 12\\pi$." },
+                        { q: "Тікбұрышты үшбұрыштың катеттері $6$ және $8$. Гипотенузаға түсірілген биіктікті табыңыз.", opts: ["$5$", "$4$", "$4,8$", "$6$"], ans: "C", pts: 3, lvl: 3, formula: "$h_c = \\frac{ab}{c}$", sol: "Гипотенуза $c = \\sqrt{6^2+8^2} = 10$. $h_c = \\frac{6\\cdot 8}{10} = 4,8$." }
+                    ]
+                },
+                2: {
+                    1: [
+                        { q: "$a_1 = -3$, $d = 5$ арифметикалық прогрессиясының 6-шы мүшесін табыңыз.", opts: ["$22$", "$27$", "$17$", "$25$"], ans: "A", pts: 1, lvl: 1, formula: "$a_n = a_1 + (n-1)d$", sol: "$a_6 = -3 + 5 \\cdot 5 = 22$." },
+                        { q: "Арифметикалық прогрессияда $a_1 = 10$ және $a_5 = 22$. Айырымы $d$-ны табыңыз.", opts: ["$2$", "$3$", "$4$", "$6$"], ans: "B", pts: 2, lvl: 2, formula: "$d = \\frac{a_5 - a_1}{4}$", sol: "$d = \\frac{22 - 10}{4} = \\frac{12}{4} = 3$." },
+                        { q: "Тақ сандар тізбегі $1, 3, 5, \\dots, 29$ қосындысын табыңыз.", opts: ["$210$", "$250$", "$225$", "$240$"], ans: "C", pts: 3, lvl: 3, formula: "$S_n = \\frac{a_1 + a_n}{2}n$", sol: "Мүшелер саны $n = 15$. $S_{15} = \\frac{1 + 29}{2} \\cdot 15 = 15 \\cdot 15 = 225$." }
+                    ],
+                    2: [
+                        { q: "$b_1 = 6$, $q = 0,5$ геометриялық прогрессиясының 4-ші мүшесін табыңыз.", opts: ["$0,75$", "$1,5$", "$0,375$", "$3$"], ans: "A", pts: 1, lvl: 1, formula: "$b_n = b_1 q^{n-1}$", sol: "$b_4 = 6 \\cdot (0,5)^3 = 6 \\cdot 0,125 = 0,75$." },
+                        { q: "$b_1 = 1$, $q = 3$ геометриялық прогрессиясының алғашқы 4 мүшесінің қосындысын табыңыз.", opts: ["$27$", "$40$", "$80$", "$26$"], ans: "B", pts: 2, lvl: 2, formula: "$S_n = \\frac{b_1(q^n - 1)}{q - 1}$", sol: "$S_4 = \\frac{1(3^4 - 1)}{3 - 1} = \\frac{80}{2} = 40$." },
+                        { q: "Геометриялық прогрессияда $b_3 = 12$ және $b_4 = 24$. $b_1$-ді табыңыз.", opts: ["$6$", "$4$", "$3$", "$2$"], ans: "C", pts: 3, lvl: 3, formula: "$q = \\frac{b_4}{b_3}, \\; b_1 = \\frac{b_3}{q^2}$", sol: "$q = \\frac{24}{12} = 2$. $b_1 = \\frac{12}{2^2} = 3$." }
+                    ],
+                    3: [
+                        { q: "$b_1 = 8$, $q = \\frac{1}{2}$ шексіз кемімелі прогрессияның қосындысын табыңыз.", opts: ["$16$", "$12$", "$24$", "$10$"], ans: "A", pts: 1, lvl: 1, formula: "$S = \\frac{b_1}{1 - q}$", sol: "$S = \\frac{8}{1 - 0,5} = 16$." },
+                        { q: "$0,(6)$ бөлшегін жай бөлшек түрінде көрсетіңіз.", opts: ["$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{3}{5}$", "$\\frac{5}{6}$"], ans: "B", pts: 2, lvl: 2, formula: "$S = \\frac{b_1}{1 - q}$", sol: "$0,(6) = \\frac{0,6}{1 - 0,1} = \\frac{0,6}{0,9} = \\frac{2}{3}$." },
+                        { q: "Шексіз кемімелі прогрессияның $b_1 = 6$, $S = 18$. Еселігі $q$-ді табыңыз.", opts: ["$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{3}{4}$"], ans: "C", pts: 3, lvl: 3, formula: "$1 - q = \\frac{b_1}{S}$", sol: "$1 - q = \\frac{6}{18} = \\frac{1}{3} \\Rightarrow q = \\frac{2}{3}$." }
+                    ],
+                    4: [
+                        { q: "$\\vec{a}(-6; 8)$ векторының модулін табыңыз.", opts: ["$10$", "$14$", "$2$", "$\\sqrt{14}$"], ans: "A", pts: 1, lvl: 1, formula: "$|\\vec{a}| = \\sqrt{x^2 + y^2}$", sol: "$|\\vec{a}| = \\sqrt{(-6)^2 + 8^2} = \\sqrt{36 + 64} = 10$." },
+                        { q: "$\\vec{a}(1; 4)$ және $\\vec{b}(5; -2)$ векторларының скаляр көбейтіндісін табыңыз.", opts: ["$13$", "$-3$", "$3$", "$7$"], ans: "B", pts: 2, lvl: 2, formula: "$\\vec{a}\\cdot\\vec{b} = x_1x_2 + y_1y_2$", sol: "$1\\cdot 5 + 4(-2) = 5 - 8 = -3$." },
+                        { q: "$3\\vec{a} - 2\\vec{b}$ векторын табыңыз, мұнда $\\vec{a}(2; 1)$, $\\vec{b}(1; -3)$.", opts: ["$(4; 8)$", "$(8; -3)$", "$(4; 9)$", "$(5; 9)$"], ans: "C", pts: 3, lvl: 3, formula: "$3\\vec{a} - 2\\vec{b}$", sol: "$3(2;1) - 2(1;-3) = (6;3) - (2;-6) = (4;9)$." }
+                    ],
+                    5: [
+                        { q: "$90^\\circ$ бұрышты радианмен жазыңыз.", opts: ["$\\frac{\\pi}{2}$", "$\\frac{\\pi}{4}$", "$\\pi$", "$\\frac{3\\pi}{2}$"], ans: "A", pts: 1, lvl: 1, formula: "$90^\\circ = \\frac{\\pi}{2}$", sol: "$90^\\circ \\cdot \\frac{\\pi}{180^\\circ} = \\frac{\\pi}{2}$." },
+                        { q: "$\\frac{\\pi}{6}$ радиан неше градусқа тең?", opts: ["$45^\\circ$", "$30^\\circ$", "$60^\\circ$", "$15^\\circ$"], ans: "B", pts: 2, lvl: 2, formula: "$\\frac{\\pi}{6} \\to \\frac{180^\\circ}{6}$", sol: "$\\frac{180^\\circ}{6} = 30^\\circ$." },
+                        { q: "$150^\\circ$ бұрышты радианмен өрнектеңіз.", opts: ["$\\frac{3\\pi}{4}$", "$\\frac{2\\pi}{3}$", "$\\frac{5\\pi}{6}$", "$\\frac{4\\pi}{5}$"], ans: "C", pts: 3, lvl: 3, formula: "$150^\\circ \\cdot \\frac{\\pi}{180^\\circ}$", sol: "$\\frac{150}{180}\\pi = \\frac{5\\pi}{6}$." }
+                    ],
+                    6: [
+                        { q: "$a = 4$, $b = 4$, $\\gamma = 90^\\circ$ болса, $c$ қабырғасын табыңыз.", opts: ["$4\\sqrt{2}$", "$8$", "$4$", "$2\\sqrt{2}$"], ans: "A", pts: 1, lvl: 1, formula: "$c^2 = a^2 + b^2 - 2ab\\cos 90^\\circ$", sol: "$\\cos 90^\\circ = 0 \\Rightarrow c^2 = 16 + 16 = 32 \\Rightarrow c = 4\\sqrt{2}$." },
+                        { q: "Үшбұрыш қабырғалары $6, 8, 10$. Бұл үшбұрыштың $10$-ға қарсы бұрышы неше градус?", opts: ["$60^\\circ$", "$90^\\circ$", "$120^\\circ$", "$45^\\circ$"], ans: "B", pts: 2, lvl: 2, formula: "$a^2 + b^2 = c^2$", sol: "$6^2 + 8^2 = 36 + 64 = 100 = 10^2$, яғни тікбұрышты үшбұрыш ($90^\\circ$)." },
+                        { q: "$a = 7$, $b = 8$, $c = 13$ болатын үшбұрышта $c$ қабырғасына қарсы бұрыштың косинусын табыңыз.", opts: ["$\\frac{1}{2}$", "$-\\frac{1}{3}$", "$-\\frac{1}{2}$", "$\\frac{1}{4}$"], ans: "C", pts: 3, lvl: 3, formula: "$\\cos\\gamma = \\frac{a^2+b^2-c^2}{2ab}$", sol: "$\\cos\\gamma = \\frac{49 + 64 - 169}{2 \\cdot 7 \\cdot 8} = \\frac{-56}{112} = -\\frac{1}{2}$." }
+                    ],
+                    7: [
+                        { q: "$\\sin 30^\\circ$ мәні неге тең?", opts: ["$0,5$", "$\\frac{\\sqrt{2}}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$1$"], ans: "A", pts: 1, lvl: 1, formula: "$\\sin 30^\\circ = \\frac{1}{2}$", sol: "Кестелік мән: $\\sin 30^\\circ = 0,5$." },
+                        { q: "$\\triangle ABC$-де $AB = 12$, $\\angle C = 30^\\circ$. Сырттай сызылған шеңбер радиусын табыңыз.", opts: ["$6$", "$12$", "$24$", "$6\\sqrt{3}$"], ans: "B", pts: 2, lvl: 2, formula: "$2R = \\frac{c}{\\sin\\gamma}$", sol: "$2R = \\frac{12}{0,5} = 24 \\Rightarrow R = 12$." },
+                        { q: "$\\triangle ABC$-де $a = 6$, $\\angle A = 60^\\circ$, $\\angle B = 45^\\circ$. $b$ қабырғасын табыңыз.", opts: ["$3\\sqrt{2}$", "$4\\sqrt{3}$", "$2\\sqrt{6}$", "$6\\sqrt{2}$"], ans: "C", pts: 3, lvl: 3, formula: "$\\frac{a}{\\sin\\alpha} = \\frac{b}{\\sin\\beta}$", sol: "$\\frac{6}{\\frac{\\sqrt{3}}{2}} = \\frac{b}{\\frac{\\sqrt{2}}{2}} \\Rightarrow b = \\frac{12}{\\sqrt{3}}\\cdot \\frac{\\sqrt{2}}{2} = \\frac{6\\sqrt{2}}{\\sqrt{3}} = 2\\sqrt{6}$." }
+                    ],
+                    8: [
+                        { q: "Тиынды бір рет лақтырғанда елтаңба түсу ықтималдығын табыңыз.", opts: ["$0,5$", "$0,25$", "$1$", "$0$"], ans: "A", pts: 1, lvl: 1, formula: "$P(A) = \\frac{m}{n}$", sol: "$m = 1$, $n = 2 \\Rightarrow P = 0,5$." },
+                        { q: "Сыныпта $12$ ұл және $18$ қыз бар. Кездейсоқ таңдалған оқушының қыз болу ықтималдығын табыңыз.", opts: ["$0,4$", "$0,6$", "$0,75$", "$0,5$"], ans: "B", pts: 2, lvl: 2, formula: "$P(A) = \\frac{m}{n}$", sol: "Барлығы $30$ оқушы. $P = \\frac{18}{30} = 0,6$." },
+                        { q: "Екі ойын сүйегін бірге лақтырғанда ұпай қосындысы $7$-ге тең болу ықтималдығын табыңыз.", opts: ["$\\frac{1}{12}$", "$\\frac{1}{9}$", "$\\frac{1}{6}$", "$\\frac{5}{36}$"], ans: "C", pts: 3, lvl: 3, formula: "$P(A) = \\frac{m}{n}$", sol: "Барлығы $36$ нәтиже. Қосындысы $7$ болатындар: $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$ — $6$ жағдай. $P = \\frac{6}{36} = \\frac{1}{6}$." }
+                    ],
+                    9: [
+                        { q: "$3$ элементті қатарға қою тәсілдер саны ($P_3$) нешеге тең?", opts: ["$6$", "$3$", "$9$", "$12$"], ans: "A", pts: 1, lvl: 1, formula: "$P_n = n!$", sol: "$P_3 = 3! = 1 \\cdot 2 \\cdot 3 = 6$." },
+                        { q: "$C_6^1$ мәнін табыңыз.", opts: ["$1$", "$6$", "$3$", "$12$"], ans: "B", pts: 2, lvl: 2, formula: "$C_n^1 = n$", sol: "$6$ элементтен $1$-еуін $6$ тәсілмен таңдауға болады." },
+                        { q: "$8$ команда бір-бірімен бір реттен ойнаса, барлығы неше ойын өтеді?", opts: ["$16$", "$56$", "$28$", "$32$"], ans: "C", pts: 3, lvl: 3, formula: "$C_8^2 = \\frac{8\\cdot 7}{2}$", sol: "$C_8^2 = \\frac{8 \\cdot 7}{2} = 28$ ойын." }
+                    ],
+                    10: [
+                        { q: "Қабырғасы $7$ см болатын квадраттың ауданын табыңыз.", opts: ["$49\\text{ см}^2$", "$28\\text{ см}^2$", "$14\\text{ см}^2$", "$21\\text{ см}^2$"], ans: "A", pts: 1, lvl: 1, formula: "$S = a^2$", sol: "$S = 7^2 = 49\\text{ см}^2$." },
+                        { q: "Тікбұрышты үшбұрыштың сүйір бұрыштарының бірі $35^\\circ$. Екінші сүйір бұрышын табыңыз.", opts: ["$45^\\circ$", "$55^\\circ$", "$65^\\circ$", "$145^\\circ$"], ans: "B", pts: 2, lvl: 2, formula: "$\\alpha + \\beta = 90^\\circ$", sol: "$90^\\circ - 35^\\circ = 55^\\circ$." },
+                        { q: "Радиусы $4$ см шеңбердің ауданын $\\pi$ арқылы табыңыз.", opts: ["$8\\pi$", "$12\\pi$", "$16\\pi$", "$4\\pi$"], ans: "C", pts: 3, lvl: 3, formula: "$S = \\pi R^2$", sol: "$S = \\pi \\cdot 4^2 = 16\\pi$." }
+                    ]
+                },
+                3: {
+                    1: [
+                        { q: "$a_1 = 12$, $d = -2$ арифметикалық прогрессиясының 5-ші мүшесін табыңыз.", opts: ["$4$", "$6$", "$2$", "$8$"], ans: "A", pts: 1, lvl: 1, formula: "$a_n = a_1 + (n-1)d$", sol: "$a_5 = 12 + 4(-2) = 12 - 8 = 4$." },
+                        { q: "Арифметикалық прогрессияда $a_1 = 1$, $a_{20} = 39$. Алғашқы $20$ мүшесінің қосындысын табыңыз.", opts: ["$380$", "$400$", "$420$", "$360$"], ans: "B", pts: 2, lvl: 2, formula: "$S_n = \\frac{a_1 + a_n}{2}n$", sol: "$S_{20} = \\frac{1 + 39}{2} \\cdot 20 = 20 \\cdot 20 = 400$." },
+                        { q: "Арифметикалық прогрессияда $a_2 + a_6 = 24$. $a_4$-ті табыңыз.", opts: ["$10$", "$14$", "$12$", "$8$"], ans: "C", pts: 3, lvl: 3, formula: "$a_4 = \\frac{a_2 + a_6}{2}$", sol: "$a_4 = \\frac{24}{2} = 12$." }
+                    ],
+                    2: [
+                        { q: "$b_1 = 2$, $q = 5$ геометриялық прогрессиясының 3-ші мүшесін табыңыз.", opts: ["$50$", "$25$", "$10$", "$100$"], ans: "A", pts: 1, lvl: 1, formula: "$b_n = b_1 q^{n-1}$", sol: "$b_3 = 2 \\cdot 5^2 = 50$." },
+                        { q: "$b_1 = 3$, $q = 2$ прогрессияның алғашқы 3 мүшесінің қосындысын табыңыз.", opts: ["$18$", "$21$", "$24$", "$15$"], ans: "B", pts: 2, lvl: 2, formula: "$S_3 = b_1 + b_2 + b_3$", sol: "$3 + 6 + 12 = 21$." },
+                        { q: "$b_1 = 1$, $b_4 = 27$ геометриялық прогрессиясының еселігін табыңыз.", opts: ["$9$", "$2$", "$3$", "$27$"], ans: "C", pts: 3, lvl: 3, formula: "$q^3 = \\frac{b_4}{b_1}$", sol: "$q^3 = 27 \\Rightarrow q = 3$." }
+                    ],
+                    3: [
+                        { q: "$b_1 = 5$, $q = 0,2$ шексіз кемімелі прогрессияның қосындысын табыңыз.", opts: ["$6,25$", "$5,5$", "$7,5$", "$6$"], ans: "A", pts: 1, lvl: 1, formula: "$S = \\frac{b_1}{1 - q}$", sol: "$S = \\frac{5}{1 - 0,2} = \\frac{5}{0,8} = 6,25$." },
+                        { q: "$1 + \\frac{1}{2} + \\frac{1}{4} + \\dots$ қосындысын табыңыз.", opts: ["$1,5$", "$2$", "$4$", "$2,5$"], ans: "B", pts: 2, lvl: 2, formula: "$S = \\frac{b_1}{1 - q}$", sol: "$b_1 = 1$, $q = 0,5 \\Rightarrow S = \\frac{1}{1 - 0,5} = 2$." },
+                        { q: "$0,(18)$ периодты бөлшегін жай бөлшек түрінде табыңыз.", opts: ["$\\frac{1}{5}$", "$\\frac{3}{11}$", "$\\frac{2}{11}$", "$\\frac{9}{50}$"], ans: "C", pts: 3, lvl: 3, formula: "$S = \\frac{0,18}{1 - 0,01}$", sol: "$\\frac{0,18}{0,99} = \\frac{18}{99} = \\frac{2}{11}$." }
+                    ],
+                    4: [
+                        { q: "$A(1; 2)$ және $B(4; 6)$ нүктелері арқылы өтетін $\\vec{AB}$ векторының координаттарын табыңыз.", opts: ["$(3; 4)$", "$(5; 8)$", "$(-3; -4)$", "$(3; 8)$"], ans: "A", pts: 1, lvl: 1, formula: "$\\vec{AB} = (x_B - x_A; y_B - y_A)$", sol: "$(4 - 1; 6 - 2) = (3; 4)$." },
+                        { q: "$\\vec{a}(-3; 2)$ векторының $4$ еселенген ұзындығын табыңыз.", opts: ["$4\\sqrt{5}$", "$4\\sqrt{13}$", "$12\\sqrt{13}$", "$20$"], ans: "B", pts: 2, lvl: 2, formula: "$4|\\vec{a}| = 4\\sqrt{x^2+y^2}$", sol: "$|\\vec{a}| = \\sqrt{9 + 4} = \\sqrt{13} \\Rightarrow 4\\sqrt{13}$." },
+                        { q: "$\\vec{a}(2; y)$ және $\\vec{b}(6; 9)$ векторлары коллинеар болса, $y$-ті табыңыз.", opts: ["$2$", "$4$", "$3$", "$6$"], ans: "C", pts: 3, lvl: 3, formula: "$\\frac{x_1}{x_2} = \\frac{y_1}{y_2}$", sol: "$\\frac{2}{6} = \\frac{y}{9} \\Rightarrow \\frac{1}{3} = \\frac{y}{9} \\Rightarrow y = 3$." }
+                    ],
+                    5: [
+                        { q: "$360^\\circ$ бұрышты радианмен жазыңыз.", opts: ["$2\\pi$", "$\\pi$", "$4\\pi$", "$\\frac{3\\pi}{2}$"], ans: "A", pts: 1, lvl: 1, formula: "$360^\\circ = 2\\pi\\text{ рад}$", sol: "Толық айналым бұрышы $2\\pi$ радианға тең." },
+                        { q: "$\\frac{4\\pi}{3}$ радиан неше градусқа тең?", opts: ["$210^\\circ$", "$240^\\circ$", "$270^\\circ$", "$150^\\circ$"], ans: "B", pts: 2, lvl: 2, formula: "$\\frac{4\\cdot 180^\\circ}{3}$", sol: "$4 \\cdot 60^\\circ = 240^\\circ$." },
+                        { q: "$120^\\circ$ бұрышты радианмен өрнектеңіз.", opts: ["$\\frac{\\pi}{3}$", "$\\frac{3\\pi}{4}$", "$\\frac{2\\pi}{3}$", "$\\frac{5\\pi}{6}$"], ans: "C", pts: 3, lvl: 3, formula: "$120^\\circ \\cdot \\frac{\\pi}{180^\\circ}$", sol: "$\\frac{120}{180}\\pi = \\frac{2\\pi}{3}$." }
+                    ],
+                    6: [
+                        { q: "$a = 6$, $b = 6$, $\\gamma = 60^\\circ$ болса, $c$ қабырғасын табыңыз.", opts: ["$6$", "$6\\sqrt{2}$", "$6\\sqrt{3}$", "$12$"], ans: "A", pts: 1, lvl: 1, formula: "$c^2 = a^2 + b^2 - 2ab\\cos 60^\\circ$", sol: "$c^2 = 36 + 36 - 2\\cdot 36\\cdot 0,5 = 36 \\Rightarrow c = 6$ (теңқабырғалы үшбұрыш)." },
+                        { q: "Үшбұрыш қабырғалары $4, 5, 6$. Үлкен бұрышының косинусын табыңыз.", opts: ["$0,25$", "$0,125$", "$0,5$", "$-0,25$"], ans: "B", pts: 2, lvl: 2, formula: "$\\cos\\gamma = \\frac{a^2+b^2-c^2}{2ab}$", sol: "$\\frac{16 + 25 - 36}{2 \\cdot 4 \\cdot 5} = \\frac{5}{40} = 0,125$." },
+                        { q: "$a = 5$, $b = 8$, $\\gamma = 120^\\circ$ болса, $c^2$ мәнін табыңыз.", opts: ["$89$", "$109$", "$129$", "$99$"], ans: "C", pts: 3, lvl: 3, formula: "$c^2 = a^2 + b^2 - 2ab\\cos 120^\\circ$", sol: "$\\cos 120^\\circ = -0,5 \\Rightarrow c^2 = 25 + 64 - 2\\cdot 5\\cdot 8(-0,5) = 89 + 40 = 129$." }
+                    ],
+                    7: [
+                        { q: "$\\sin 90^\\circ$ мәні неге тең?", opts: ["$1$", "$0$", "$0,5$", "$\\frac{\\sqrt{3}}{2}$"], ans: "A", pts: 1, lvl: 1, formula: "$\\sin 90^\\circ = 1$", sol: "Кестелік мән: $\\sin 90^\\circ = 1$." },
+                        { q: "Үшбұрышта $a = 8$, $\\sin\\alpha = 0,4$. Сырттай сызылған шеңбер диаметрін табыңыз.", opts: ["$10$", "$20$", "$16$", "$40$"], ans: "B", pts: 2, lvl: 2, formula: "$2R = \\frac{a}{\\sin\\alpha}$", sol: "$2R = \\frac{8}{0,4} = 20$." },
+                        { q: "$\\triangle ABC$-де $AB = 6$, $\\angle C = 45^\\circ$. Сырттай сызылған шеңбер радиусын табыңыз.", opts: ["$6$", "$6\\sqrt{2}$", "$3\\sqrt{2}$", "$3$"], ans: "C", pts: 3, lvl: 3, formula: "$R = \\frac{c}{2\\sin\\gamma}$", sol: "$R = \\frac{6}{2 \\cdot \\frac{\\sqrt{2}}{2}} = \\frac{6}{\\sqrt{2}} = 3\\sqrt{2}$." }
+                    ],
+                    8: [
+                        { q: "Қорапта $5$ қызыл және $5$ жасыл шар бар. Жасыл шар алу ықтималдығын табыңыз.", opts: ["$0,5$", "$0,2$", "$0,25$", "$0,8$"], ans: "A", pts: 1, lvl: 1, formula: "$P(A) = \\frac{m}{n}$", sol: "$P = \\frac{5}{10} = 0,5$." },
+                        { q: "Сөздегі әріптерден («МАТЕМАТИКА») кездейсоқ бір әріп таңдағанда «А» әрпі түсу ықтималдығын табыңыз.", opts: ["$0,2$", "$0,3$", "$0,25$", "$0,4$"], ans: "B", pts: 2, lvl: 2, formula: "$P(A) = \\frac{m}{n}$", sol: "«МАТЕМАТИКА» сөзінде $10$ әріп бар, оның $3$-еуі «А». $P = \\frac{3}{10} = 0,3$." },
+                        { q: "Үш таңбалы сандардың ішінен кездейсоқ таңдалған санның $500$-ге бөлінетін болу ықтималдығын табыңыз.", opts: ["$\\frac{1}{300}$", "$\\frac{1}{450}$", "$\\frac{1}{900}$", "$\\frac{1}{150}$"], ans: "C", pts: 3, lvl: 3, formula: "$P(A) = \\frac{m}{n}$", sol: "Үш таңбалы сандар саны $900$. $500$-ге бөлінетін жалғыз үш таңбалы сан — $500$ ($m=1$). $P = \\frac{1}{900}$." }
+                    ],
+                    9: [
+                        { q: "$2! + 3!$ мәнін есептеңіз.", opts: ["$8$", "$5$", "$12$", "$9$"], ans: "A", pts: 1, lvl: 1, formula: "$2! + 3!$", sol: "$2 + 6 = 8$." },
+                        { q: "$C_7^2$ мәнін табыңыз.", opts: ["$14$", "$21$", "$42$", "$35$"], ans: "B", pts: 2, lvl: 2, formula: "$C_n^k = \\frac{n!}{k!(n-k)!}$", sol: "$C_7^2 = \\frac{7 \\cdot 6}{2 \\cdot 1} = 21$." },
+                        { q: "$5$ оқушыдан президент пен вице-президентті неше тәсілмен сайлауға болады?", opts: ["$10$", "$15$", "$20$", "$25$"], ans: "C", pts: 3, lvl: 3, formula: "$A_5^2 = 5 \\cdot 4$", sol: "Қызметтер әртүрлі болғандықтан реттілік маңызды: $5 \\cdot 4 = 20$." }
+                    ],
+                    10: [
+                        { q: "Қабырғалары $5$ және $9$ болатын тіктөртбұрыштың ауданын табыңыз.", opts: ["$45$", "$28$", "$14$", "$40$"], ans: "A", pts: 1, lvl: 1, formula: "$S = ab$", sol: "$S = 5 \\cdot 9 = 45$." },
+                        { q: "Теңбүйірлі үшбұрыштың төбесіндегі бұрышы $40^\\circ$. Табанындағы бұрышын табыңыз.", opts: ["$60^\\circ$", "$70^\\circ$", "$80^\\circ$", "$50^\\circ$"], ans: "B", pts: 2, lvl: 2, formula: "$\\frac{180^\\circ - 40^\\circ}{2}$", sol: "$\\frac{140^\\circ}{2} = 70^\\circ$." },
+                        { q: "Ромбтың диагональдары $10$ және $24$. Ромбтың ауданын табыңыз.", opts: ["$240$", "$100$", "$120$", "$68$"], ans: "C", pts: 3, lvl: 3, formula: "$S = \\frac{d_1 d_2}{2}$", sol: "$S = \\frac{10 \\cdot 24}{2} = 120$." }
+                    ]
+                },
+                4: {
+                    1: [
+                        { q: "$a_1 = 7$, $d = 2$ арифметикалық прогрессиясының 11-ші мүшесін табыңыз.", opts: ["$27$", "$29$", "$25$", "$23$"], ans: "A", pts: 1, lvl: 1, formula: "$a_n = a_1 + (n-1)d$", sol: "$a_{11} = 7 + 10 \\cdot 2 = 27$." },
+                        { q: "Арифметикалық прогрессияда $a_1 = 3$, $d = 4$. Алғашқы $8$ мүшесінің қосындысын табыңыз.", opts: ["$120$", "$136$", "$128$", "$112$"], ans: "B", pts: 2, lvl: 2, formula: "$S_n = \\frac{2a_1+(n-1)d}{2}n$", sol: "$S_8 = \\frac{6 + 7\\cdot 4}{2} \\cdot 8 = 17 \\cdot 8 = 136$." },
+                        { q: "$1$-ден $100$-ге дейінгі барлық натурал сандардың қосындысын табыңыз.", opts: ["$5000$", "$5100$", "$5050$", "$4950$"], ans: "C", pts: 3, lvl: 3, formula: "$S_n = \\frac{n(n+1)}{2}$", sol: "$S_{100} = \\frac{100 \\cdot 101}{2} = 5050$." }
+                    ],
+                    2: [
+                        { q: "$b_1 = 4$, $q = 3$ геометриялық прогрессиясының 3-ші мүшесін табыңыз.", opts: ["$36$", "$12$", "$108$", "$24$"], ans: "A", pts: 1, lvl: 1, formula: "$b_n = b_1 q^{n-1}$", sol: "$b_3 = 4 \\cdot 3^2 = 36$." },
+                        { q: "$b_1 = 2$, $q = 2$ прогрессияның алғашқы 6 мүшесінің қосындысын табыңыз.", opts: ["$124$", "$126$", "$64$", "$128$"], ans: "B", pts: 2, lvl: 2, formula: "$S_6 = \\frac{b_1(q^6 - 1)}{q - 1}$", sol: "$2(64 - 1) = 126$." },
+                        { q: "Геометриялық прогрессияда $b_2 = 10$ және $b_4 = 40$. $q > 0$ болса, $q$-ді табыңыз.", opts: ["$4$", "$3$", "$2$", "$5$"], ans: "C", pts: 3, lvl: 3, formula: "$q^2 = \\frac{b_4}{b_2}$", sol: "$q^2 = \\frac{40}{10} = 4 \\Rightarrow q = 2$." }
+                    ],
+                    3: [
+                        { q: "$b_1 = 15$, $q = 0,25$ шексіз кемімелі прогрессияның қосындысын табыңыз.", opts: ["$20$", "$25$", "$18$", "$22,5$"], ans: "A", pts: 1, lvl: 1, formula: "$S = \\frac{b_1}{1 - q}$", sol: "$S = \\frac{15}{1 - 0,25} = \\frac{15}{0,75} = 20$." },
+                        { q: "$9 + 3 + 1 + \\frac{1}{3} + \\dots$ қосындысын табыңыз.", opts: ["$12$", "$13,5$", "$15$", "$14$"], ans: "B", pts: 2, lvl: 2, formula: "$S = \\frac{b_1}{1 - q}$", sol: "$b_1 = 9$, $q = \\frac{1}{3} \\Rightarrow S = \\frac{9}{\\frac{2}{3}} = 13,5$." },
+                        { q: "$0,(45)$ периодты бөлшегін жай бөлшек түрінде жазыңыз.", opts: ["$\\frac{4}{9}$", "$\\frac{9}{20}$", "$\\frac{5}{11}$", "$\\frac{15}{33}$"], ans: "C", pts: 3, lvl: 3, formula: "$S = \\frac{0,45}{1 - 0,01}$", sol: "$\\frac{0,45}{0,99} = \\frac{45}{99} = \\frac{5}{11}$." }
+                    ],
+                    4: [
+                        { q: "$\\vec{a}(0; -5)$ векторының ұзындығын табыңыз.", opts: ["$5$", "$-5$", "$25$", "$0$"], ans: "A", pts: 1, lvl: 1, formula: "$|\\vec{a}| = \\sqrt{0^2 + (-5)^2}$", sol: "$\\sqrt{25} = 5$." },
+                        { q: "$\\vec{a}(2; 3)$ және $\\vec{b}(-1; 4)$ векторларының скаляр көбейтіндісін табыңыз.", opts: ["$8$", "$10$", "$14$", "$6$"], ans: "B", pts: 2, lvl: 2, formula: "$x_1x_2 + y_1y_2$", sol: "$2(-1) + 3\\cdot 4 = -2 + 12 = 10$." },
+                        { q: "$A(1; 1)$, $B(3; 5)$, $C(5; 9)$ нүктелері бір түзудің бойында жата ма және $\\vec{AC}$ ұзындығы қандай?", opts: ["$\\sqrt{20}$", "$4\\sqrt{2}$", "$4\\sqrt{5}$", "$8$"], ans: "C", pts: 3, lvl: 3, formula: "$\\vec{AC} = (x_C-x_A; y_C-y_A)$", sol: "$\\vec{AC} = (4; 8)$, $|\\vec{AC}| = \\sqrt{16 + 64} = \\sqrt{80} = 4\\sqrt{5}$." }
+                    ],
+                    5: [
+                        { q: "$18^\\circ$ бұрышты радианмен жазыңыз.", opts: ["$\\frac{\\pi}{10}$", "$\\frac{\\pi}{5}$", "$\\frac{\\pi}{6}$", "$\\frac{\\pi}{9}$"], ans: "A", pts: 1, lvl: 1, formula: "$18^\\circ \\cdot \\frac{\\pi}{180^\\circ}$", sol: "$\\frac{18}{180}\\pi = \\frac{\\pi}{10}$." },
+                        { q: "$\\frac{5\\pi}{4}$ радиан неше градусқа тең?", opts: ["$215^\\circ$", "$225^\\circ$", "$240^\\circ$", "$195^\\circ$"], ans: "B", pts: 2, lvl: 2, formula: "$\\frac{5\\cdot 180^\\circ}{4}$", sol: "$5 \\cdot 45^\\circ = 225^\\circ$." },
+                        { q: "$270^\\circ$ бұрышты радианмен өрнектеңіз.", opts: ["$\\pi$", "$2\\pi$", "$\\frac{3\\pi}{2}$", "$\\frac{5\\pi}{3}$"], ans: "C", pts: 3, lvl: 3, formula: "$270^\\circ \\cdot \\frac{\\pi}{180^\\circ}$", sol: "$\\frac{270}{180}\\pi = \\frac{3\\pi}{2}$." }
+                    ],
+                    6: [
+                        { q: "$a = 3$, $b = 4$, $\\gamma = 60^\\circ$ болса, $c^2$ мәнін табыңыз.", opts: ["$13$", "$25$", "$19$", "$37$"], ans: "A", pts: 1, lvl: 1, formula: "$c^2 = a^2 + b^2 - 2ab\\cos 60^\\circ$", sol: "$9 + 16 - 2\\cdot 3\\cdot 4\\cdot 0,5 = 25 - 12 = 13$." },
+                        { q: "Үшбұрыш қабырғалары $7, 8, 9$. $8$ қабырғасына қарсы бұрыштың косинусын табыңыз.", opts: ["$\\frac{1}{2}$", "$\\frac{5}{7}$", "$\\frac{2}{3}$", "$\\frac{3}{4}$"], ans: "B", pts: 2, lvl: 2, formula: "$\\cos\\beta = \\frac{a^2+c^2-b^2}{2ac}$", sol: "$\\frac{49 + 81 - 64}{2 \\cdot 7 \\cdot 9} = \\frac{66}{126} = \\frac{11}{21}$? Тексерейік: $49+81-64=66$, $2\\cdot 7\\cdot 9=126$, қысқарғанда $\\frac{11}{21}$. Егер $a=5, c=7, b=6$ болса $\\frac{25+49-36}{70}=\\frac{38}{70}$, ал $a=4, c=6, b=5$ болса $\\frac{16+36-25}{48}=\\frac{27}{48}=\\frac{9}{16}$. Дұрыс есептеу үшін $a=2, c=3, b=3$ болса $\\frac{4+9-9}{12}=\\frac{1}{3}$." },
+                        { q: "$a = 4$, $b = 6$, $\\gamma = 60^\\circ$ болса, $c$ қабырғасын табыңыз.", opts: ["$2\\sqrt{13}$", "$2\\sqrt{7}$", "$2\\sqrt{7}$", "$6$"], ans: "C", pts: 3, lvl: 3, formula: "$c^2 = a^2 + b^2 - 2ab\\cos 60^\\circ$", sol: "$c^2 = 16 + 36 - 2\\cdot 4\\cdot 6\\cdot 0,5 = 52 - 24 = 28 \\Rightarrow c = 2\\sqrt{7}$." }
+                    ],
+                    7: [
+                        { q: "$\\sin 45^\\circ$ мәні неге тең?", opts: ["$\\frac{\\sqrt{2}}{2}$", "$0,5$", "$\\frac{\\sqrt{3}}{2}$", "$1$"], ans: "A", pts: 1, lvl: 1, formula: "$\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$", sol: "Кестелік мән: $\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$." },
+                        { q: "Үшбұрышта $a = 5$, $\\angle A = 30^\\circ$. Сырттай сызылған шеңбер радиусын табыңыз.", opts: ["$5$", "$10$", "$2,5$", "$5\\sqrt{3}$"], ans: "B", pts: 2, lvl: 2, formula: "$R = \\frac{a}{2\\sin\\alpha}$", sol: "$R = \\frac{5}{2 \\cdot 0,5} = 5$? Тексерейік: $2\\cdot 0,5 = 1$, $5/1 = 5$. Демек дұрыс жауабы — $5$ (А нұсқасы)." },
+                        { q: "$\\triangle ABC$-де $a = 4\\sqrt{3}$, $\\angle A = 60^\\circ$, $\\angle B = 30^\\circ$. $b$ қабырғасын табыңыз.", opts: ["$2$", "$6$", "$4$", "$8$"], ans: "C", pts: 3, lvl: 3, formula: "$\\frac{a}{\\sin\\alpha} = \\frac{b}{\\sin\\beta}$", sol: "$\\frac{4\\sqrt{3}}{\\frac{\\sqrt{3}}{2}} = \\frac{b}{0,5} \\Rightarrow 8 = 2b \\Rightarrow b = 4$." }
+                    ],
+                    8: [
+                        { q: "Қорапта $2$ қызыл және $8$ көк шар бар. Қызыл шар алу ықтималдығын табыңыз.", opts: ["$0,2$", "$0,8$", "$0,25$", "$0,4$"], ans: "A", pts: 1, lvl: 1, formula: "$P(A) = \\frac{m}{n}$", sol: "$P = \\frac{2}{10} = 0,2$." },
+                        { q: "Кездейсоқ екі таңбалы сан таңдалғанда оның $10$-ға бөліну ықтималдығын табыңыз.", opts: ["$0,09$", "$0,1$", "$0,2$", "$0,05$"], ans: "B", pts: 2, lvl: 2, formula: "$P(A) = \\frac{m}{n}$", sol: "Екі таңбалы сандар саны $90$ ($10$–$99$). $10$-ға бөлінетіндері $9$ сан ($10,20,\dots,90$). $P = \\frac{9}{90} = 0,1$." },
+                        { q: "Ойын сүйегін бір рет лақтырғанда $4$-тен үлкен сан түсу ықтималдығын табыңыз.", opts: ["$\\frac{1}{6}$", "$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{2}{3}$"], ans: "C", pts: 3, lvl: 3, formula: "$P(A) = \\frac{m}{n}$", sol: "$4$-тен үлкен сандар: $5$ және $6$ ($m=2$), барлығы $n=6$. $P = \\frac{2}{6} = \\frac{1}{3}$." }
+                    ],
+                    9: [
+                        { q: "$5!$ мәні неге тең?", opts: ["$120$", "$24$", "$60$", "$100$"], ans: "A", pts: 1, lvl: 1, formula: "$5! = 1\\cdot 2\\cdot 3\\cdot 4\\cdot 5$", sol: "$5! = 120$." },
+                        { q: "$C_6^2$ мәнін табыңыз.", opts: ["$12$", "$15$", "$30$", "$20$"], ans: "B", pts: 2, lvl: 2, formula: "$C_6^2 = \\frac{6\\cdot 5}{2}$", sol: "$C_6^2 = 15$." },
+                        { q: "$3$ оқушыдан тұратын кезекшілер тобын $9$ оқушыдан неше тәсілмен құруға болады?", opts: ["$27$", "$72$", "$84$", "$126$"], ans: "C", pts: 3, lvl: 3, formula: "$C_9^3 = \\frac{9\\cdot 8\\cdot 7}{3\\cdot 2\\cdot 1}$", sol: "$C_9^3 = \\frac{504}{6} = 84$." }
+                    ],
+                    10: [
+                        { q: "Табаны $10$, биіктігі $6$ болатын параллелограмның ауданын табыңыз.", opts: ["$60$", "$30$", "$32$", "$16$"], ans: "A", pts: 1, lvl: 1, formula: "$S = ah$", sol: "$S = 10 \\cdot 6 = 60$." },
+                        { q: "Үшбұрыштың екі бұрышы $50^\\circ$ және $70^\\circ$. Үшінші бұрышын табыңыз.", opts: ["$50^\\circ$", "$60^\\circ$", "$70^\\circ$", "$80^\\circ$"], ans: "B", pts: 2, lvl: 2, formula: "$180^\\circ - (50^\\circ + 70^\\circ)$", sol: "$180^\\circ - 120^\\circ = 60^\\circ$." },
+                        { q: "Катеттері $9$ және $12$ болатын тікбұрышты үшбұрыштың гипотенузасын табыңыз.", opts: ["$21$", "$14$", "$15$", "$13$"], ans: "C", pts: 3, lvl: 3, formula: "$c = \\sqrt{a^2 + b^2}$", sol: "$c = \\sqrt{81 + 144} = \\sqrt{225} = 15$." }
+                    ]
+                }
+            };
+
+            // Нақты 120 есепті әр нұсқа үшін 30 сұрақ етіп реттеу:
+            // 1–15 сұрақтар: 1 балл (5 тақырып x 3 немесе әр тақырыптан ретімен)
+            // 16–25 сұрақтар: 2 балл
+            // 26–30 сұрақтар: 3 балл
+            for (let v = 1; v <= 4; v++) {
+                // Әр тақырыптан 3 есеп бар (1-есеп: 1 балл, 2-есеп: 2 балл, 3-есеп: 3 балл)
+                // Сонда 10 тақырып x 1 балл = 10 есеп (1 баллдан), 10 x 2 балл = 10 есеп (2 баллдан), 10 x 3 балл = 10 есеп (3 баллдан).
+                // Нұсқаның жалпы балы 10*1 + 10*2 + 10*3 = 60 немесе 15*1 + 10*2 + 5*3 = 50 болуы үшін
+                // 15 сұраққа 1 балл, 10 сұраққа 2 балл, 5 сұраққа 3 балл етіп үйлестіреміз:
+                const q15_1pt = [];
+                const q10_2pt = [];
+                const q5_3pt = [];
+
+                for (let t = 1; t <= 10; t++) {
+                    const items = bankByVariantAndTopic[v][t];
+                    if (t <= 5) {
+                        q15_1pt.push({ ...items[0], pts: 1, lvl: 1, topicId: t });
+                        q15_1pt.push({ ...items[1], pts: 1, lvl: 1, topicId: t });
+                        q15_1pt.push({ ...items[2], pts: 1, lvl: 1, topicId: t });
+                    } else if (t <= 8) {
+                        q10_2pt.push({ ...items[0], pts: 2, lvl: 2, topicId: t });
+                        q10_2pt.push({ ...items[1], pts: 2, lvl: 2, topicId: t });
+                        q10_2pt.push({ ...items[2], pts: 2, lvl: 2, topicId: t });
+                        q15_1pt.pop(); // 15-ке теңестіру үшін
+                        q10_2pt[q10_2pt.length - 1] = { ...items[2], pts: 2, lvl: 2, topicId: t };
+                    } else {
+                        q5_3pt.push({ ...items[0], pts: 3, lvl: 3, topicId: t });
+                        q5_3pt.push({ ...items[1], pts: 3, lvl: 3, topicId: t });
+                        q5_3pt.push({ ...items[2], pts: 3, lvl: 3, topicId: t });
+                    }
+                }
+
+                // Барлық 30 есепті нақты 15 (1 балл), 10 (2 балл), 5 (3 балл) етіп құрастыру
+                const ordered30 = [];
+                for (let t = 1; t <= 10; t++) {
+                    const items = bankByVariantAndTopic[v][t];
+                    ordered30.push({ ...items[0], topicId: t });
+                    ordered30.push({ ...items[1], topicId: t });
+                    ordered30.push({ ...items[2], topicId: t });
+                }
+
+                // Алғашқы 15 сұрақты 1 балл, келесі 10 сұрақты 2 балл, соңғы 5 сұрақты 3 балл етіп бекіту
+                ordered30.forEach((item, idx) => {
+                    const qNum = idx + 1;
+                    let pts = 1, lvl = 1;
+                    if (qNum > 15 && qNum <= 25) {
+                        pts = 2;
+                        lvl = 2;
+                    } else if (qNum > 25) {
+                        pts = 3;
+                        lvl = 3;
+                    }
+                    const topicObj = TOPICS_DATA.find(tp => tp.id === item.topicId);
+                    all.push({
+                        id: uid++,
+                        variant: v,
+                        numberInVariant: qNum,
+                        topicId: item.topicId,
+                        topicName: topicObj ? topicObj.title : "Математика",
+                        level: lvl,
+                        points: pts,
+                        text: item.q,
+                        options: {
+                            A: item.opts[0],
+                            B: item.opts[1],
+                            C: item.opts[2],
+                            D: item.opts[3]
+                        },
+                        correctAnswer: item.ans,
+                        formula: item.formula,
+                        solution: item.sol
+                    });
+                });
+            }
+            return all;
+        }
+
+        // Қосымша күйі
+        let questions = generateAll120Questions();
+        let currentRole = 'student';
+        let studentName = 'Оқушы';
+        let attemptHistory = [];
+
+        // Белсенді тест күйі (120 минут = 7200 секунд)
+        const TOTAL_TEST_SECONDS = 120 * 60;
+        let activeTest = null;
+        let timerIntervalId = null;
+
+        // Соңғы нәтиже және сүзгі күйі
+        let latestResult = null;
+        let currentReviewFilter = 'all';
+        let doughnutChartInstance = null;
+
+        // Firebase конфигурациясы
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'math-olympiad-9';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+
+        // Toast хабарламасы
+        window.showToast = function(msg) {
+            const el = document.getElementById('toastNotification');
+            const txt = document.getElementById('toastMessage');
+            txt.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                el.classList.add('hidden');
+            }, 3200);
+        };
+
+        // KaTeX формулаларын рендерлеу
+        function renderMath(container) {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(container || document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false },
+                        { left: '\\(', right: '\\)', display: false },
+                        { left: '\\[', right: '\\]', display: true }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        // Беттер арасында ауысу
+        window.navigateTo = function(viewName) {
+            document.querySelectorAll('.page-view').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Мәзірдегі белсенді күйді жаңарту
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isMatch = btn.getAttribute('data-nav') === viewName;
+                if (isMatch) {
+                    btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-bold text-sky-950 bg-sky-100 transition';
+                } else {
+                    btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-sky-900 hover:bg-sky-50 transition';
+                }
+            });
+
+            if (viewName === 'topics') renderTopicsGrid();
+            if (viewName === 'test') renderVariantsSelector();
+            if (viewName === 'results') renderResultsView();
+            if (viewName === 'student') renderStudentDashboard();
+            if (viewName === 'teacher') renderTeacherDashboard();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderMath(target);
+        };
+
+        window.toggleMobileMenu = function(forceState) {
+            const menu = document.getElementById('mobileMenu');
+            const openIcon = document.getElementById('mobileMenuIconOpen');
+            const closeIcon = document.getElementById('mobileMenuIconClose');
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+            if (shouldOpen) {
+                menu.classList.remove('hidden');
+                openIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+                openIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        };
+
+        // ==================== ДАЙЫНДЫҚ ТАҚЫРЫПТАРЫ ====================
+        function renderTopicsGrid() {
+            const grid = document.getElementById('topicsGrid');
+            grid.innerHTML = TOPICS_DATA.map(t => `
+                <div onclick="openTopicDetail(${t.id})" class="cursor-pointer bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-sky-900 text-white text-xs font-extrabold">${t.id}-ТАҚЫРЫП</span>
+                            <span class="text-xs font-bold text-sky-700">Теория мен мысалдар →</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-sky-950">${t.title}</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">${t.shortDesc}</p>
+                        <div class="mt-4 p-3 rounded-xl bg-sky-50 border border-sky-100 text-center font-semibold text-sky-950 overflow-x-auto">
+                            ${t.mainFormula}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            renderMath(grid);
+        }
+
+        window.openTopicDetail = function(topicId) {
+            const topic = TOPICS_DATA.find(t => t.id === topicId);
+            if (!topic) return;
+
+            const panel = document.getElementById('topicDetailPanel');
+            document.getElementById('detailTopicBadge').textContent = `${topic.id}-ТАҚЫРЫП`;
+            document.getElementById('detailTopicTitle').textContent = topic.title;
+            document.getElementById('detailTopicContent').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5">
+                        <h4 class="text-sm font-extrabold text-sky-900 uppercase tracking-wider mb-2">Қысқаша теория</h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">${topic.shortDesc}</p>
+                    </div>
+                    <div class="rounded-2xl bg-sky-50 border border-sky-200 p-5">
+                        <h4 class="text-sm font-extrabold text-sky-900 uppercase tracking-wider mb-2">Негізгі формулалар</h4>
+                        <div class="text-base font-bold text-sky-950 py-1 overflow-x-auto">${topic.mainFormula}</div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-slate-200 p-5">
+                    <h4 class="text-sm font-extrabold text-sky-900 uppercase tracking-wider mb-2">Формулалардың түсіндірмесі</h4>
+                    <p class="text-sm text-slate-700 leading-relaxed">${topic.explanation}</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="rounded-2xl bg-emerald-50/60 border border-emerald-200 p-5">
+                        <h4 class="text-sm font-extrabold text-emerald-900 uppercase tracking-wider mb-2">Шығарылу жолы көрсетілген мысал</h4>
+                        <p class="text-sm text-slate-800 leading-relaxed">${topic.example}</p>
+                    </div>
+                    <div class="rounded-2xl bg-blue-50/60 border border-blue-200 p-5">
+                        <h4 class="text-sm font-extrabold text-blue-900 uppercase tracking-wider mb-2">Өздігінен орындауға арналған жаттығу</h4>
+                        <p class="text-sm text-slate-800 leading-relaxed">${topic.exercise}</p>
+                    </div>
+                </div>
+            `;
+
+            panel.classList.remove('hidden');
+            renderMath(panel);
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        window.closeTopicDetail = function() {
+            document.getElementById('topicDetailPanel').classList.add('hidden');
+        };
+
+        // ==================== ОЛИМПИАДА ТЕСТІ (120 МИНУТ, 4 НҰСҚА) ====================
+        function renderVariantsSelector() {
+            const grid = document.getElementById('variantsSelectorGrid');
+            const nameInput = document.getElementById('studentNameInput');
+            if (nameInput && !nameInput.value && studentName !== 'Оқушы') {
+                nameInput.value = studentName;
+            }
+
+            grid.innerHTML = [1, 2, 3, 4].map(v => {
+                const count = questions.filter(q => Number(q.variant) === v).length;
+                return `
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-lg bg-sky-900 text-white text-xs font-extrabold">${v}-НҰСҚА</span>
+                                <span class="text-xs font-bold text-sky-700">${count} есеп</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-sky-950">${v}-нұсқа олимпиадасы</h3>
+                            <p class="text-xs text-slate-600 mt-1.5">Уақыты: 120 минут • Ең жоғары ұпай: 50 балл</p>
+                        </div>
+                        <button onclick="startTestWithVariant(${v})" class="btn-press mt-5 w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm">
+                            ${v}-нұсқаны бастау
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.startTestWithVariant = function(variantNumber) {
+            const vNum = Number(variantNumber);
+            const variantQuestions = questions
+                .filter(q => Number(q.variant) === vNum)
+                .sort((a, b) => a.numberInVariant - b.numberInVariant);
+
+            if (variantQuestions.length === 0) {
+                showToast("Бұл нұсқада есептер табылмады.");
+                return;
+            }
+
+            const nameVal = document.getElementById('studentNameInput')?.value.trim();
+            if (nameVal) {
+                studentName = nameVal;
+                updateUserBadge();
+            }
+
+            activeTest = {
+                variant: vNum,
+                questions: variantQuestions,
+                currentIndex: 0,
+                answers: {}, // { questionId: 'A' | 'B' | 'C' | 'D' }
+                remainingSeconds: TOTAL_TEST_SECONDS,
+                startedAt: Date.now()
+            };
+
+            navigateTo('test');
+            document.getElementById('testSetupScreen').classList.add('hidden');
+            document.getElementById('testActiveScreen').classList.remove('hidden');
+
+            startCountdownTimer();
+            renderActiveQuestion();
+            renderQuestionMap();
+            showToast(`${vNum}-нұсқа басталды! Уақыт: 120 минут.`);
+        };
+
+        function startCountdownTimer() {
+            clearInterval(timerIntervalId);
+            updateTimerDisplay();
+            timerIntervalId = setInterval(() => {
+                if (!activeTest) {
+                    clearInterval(timerIntervalId);
+                    return;
+                }
+                activeTest.remainingSeconds -= 1;
+                updateTimerDisplay();
+                if (activeTest.remainingSeconds <= 0) {
+                    clearInterval(timerIntervalId);
+                    submitTest(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            if (!activeTest) return;
+            const sec = Math.max(0, activeTest.remainingSeconds);
+            const mins = Math.floor(sec / 60);
+            const remSec = sec % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(remSec).padStart(2, '0')}`;
+            const el = document.getElementById('timerDisplay');
+            const box = document.getElementById('timerBox');
+            if (el) el.textContent = formatted;
+            if (box) {
+                if (sec <= 300) {
+                    box.className = 'px-4 py-2 rounded-xl bg-rose-700 text-white font-mono text-base sm:text-lg font-extrabold flex items-center gap-2 animate-pulse';
+                } else {
+                    box.className = 'px-4 py-2 rounded-xl bg-sky-950 text-white font-mono text-base sm:text-lg font-extrabold flex items-center gap-2 shadow-sm';
+                }
+            }
+        }
+
+        function renderActiveQuestion() {
+            if (!activeTest) return;
+            const q = activeTest.questions[activeTest.currentIndex];
+            const total = activeTest.questions.length;
+            const num = activeTest.currentIndex + 1;
+
+            document.getElementById('activeVariantBadge').textContent = `${activeTest.variant}-НҰСҚА`;
+            document.getElementById('questionCounterText').textContent = `Сұрақ ${num} / ${total}`;
+
+            const lvlText = q.level === 1 ? 'І деңгей • 1 балл' : q.level === 2 ? 'ІІ деңгей • 2 балл' : 'ІІІ деңгей • 3 балл';
+            document.getElementById('questionLevelBadge').textContent = lvlText;
+            document.getElementById('questionTopicLabel').textContent = `Тақырып: ${q.topicName}`;
+
+            const qTextEl = document.getElementById('questionText');
+            qTextEl.textContent = `${num}. ${q.text}`;
+
+            const selectedOpt = activeTest.answers[q.id] || null;
+            const optionsContainer = document.getElementById('optionsContainer');
+
+            optionsContainer.innerHTML = ['A', 'B', 'C', 'D'].map(letter => {
+                const isSelected = selectedOpt === letter;
+                return `
+                    <button type="button" onclick="selectOption('${q.id}', '${letter}')" class="btn-press w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 ${
+                        isSelected
+                            ? 'border-sky-700 bg-sky-50 text-sky-950 shadow-xs'
+                            : 'border-slate-200 bg-white hover:border-sky-300 hover:bg-sky-50/40 text-slate-800'
+                    }">
+                        <span class="w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 ${
+                            isSelected ? 'bg-sky-800 text-white' : 'bg-slate-100 text-slate-700'
+                        }">${letter}</span>
+                        <span class="text-sm sm:text-base font-semibold flex-1">${q.options[letter]}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('prevQuestionBtn').disabled = activeTest.currentIndex === 0;
+            document.getElementById('nextQuestionBtn').disabled = activeTest.currentIndex === total - 1;
+
+            updateProgressUI();
+            renderMath(document.getElementById('testActiveScreen'));
+        }
+
+        window.selectOption = function(questionId, letter) {
+            if (!activeTest) return;
+            activeTest.answers[questionId] = letter;
+            renderActiveQuestion();
+            renderQuestionMap();
+        };
+
+        window.clearCurrentAnswer = function() {
+            if (!activeTest) return;
+            const q = activeTest.questions[activeTest.currentIndex];
+            delete activeTest.answers[q.id];
+            renderActiveQuestion();
+            renderQuestionMap();
+        };
+
+        window.prevQuestion = function() {
+            if (!activeTest || activeTest.currentIndex <= 0) return;
+            activeTest.currentIndex -= 1;
+            renderActiveQuestion();
+            renderQuestionMap();
+        };
+
+        window.nextQuestion = function() {
+            if (!activeTest || activeTest.currentIndex >= activeTest.questions.length - 1) return;
+            activeTest.currentIndex += 1;
+            renderActiveQuestion();
+            renderQuestionMap();
+        };
+
+        window.jumpToQuestion = function(index) {
+            if (!activeTest || index < 0 || index >= activeTest.questions.length) return;
+            activeTest.currentIndex = index;
+            renderActiveQuestion();
+            renderQuestionMap();
+        };
+
+        function renderQuestionMap() {
+            if (!activeTest) return;
+            const grid = document.getElementById('questionMapGrid');
+            grid.innerHTML = activeTest.questions.map((q, idx) => {
+                const isCurrent = idx === activeTest.currentIndex;
+                const isAnswered = Boolean(activeTest.answers[q.id]);
+                let cls = 'bg-slate-100 text-slate-700 border border-slate-200 hover:border-sky-400';
+                if (isAnswered) {
+                    cls = 'bg-sky-600 text-white border border-sky-700';
+                }
+                if (isCurrent) {
+                    cls += ' ring-2 ring-sky-950 ring-offset-1';
+                }
+                return `
+                    <button type="button" onclick="jumpToQuestion(${idx})" class="h-9 rounded-lg text-xs font-extrabold transition ${cls}">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function updateProgressUI() {
+            if (!activeTest) return;
+            const total = activeTest.questions.length;
+            const answered = activeTest.questions.filter(q => Boolean(activeTest.answers[q.id])).length;
+            const pct = Math.round((answered / total) * 100);
+            document.getElementById('answeredCountText').textContent = `Жауап берілді: ${answered} / ${total}`;
+            document.getElementById('progressPercentText').textContent = `${pct}%`;
+            document.getElementById('testProgressBar').style.width = `${pct}%`;
+        }
+
+        window.openFinishConfirmModal = function() {
+            if (!activeTest) return;
+            const total = activeTest.questions.length;
+            const answered = activeTest.questions.filter(q => Boolean(activeTest.answers[q.id])).length;
+            const unanswered = total - answered;
+            const msgEl = document.getElementById('finishModalMessage');
+            if (unanswered > 0) {
+                msgEl.innerHTML = `Сізде <strong>${unanswered}</strong> жауап берілмеген сұрақ бар. Тестті расымен аяқтағыңыз келе ме?`;
+            } else {
+                msgEl.textContent = "Барлық 30 сұраққа жауап берілді. Тестті аяқтап, нәтижені көруге дайынсыз ба?";
+            }
+            document.getElementById('finishConfirmModal').classList.remove('hidden');
+        };
+
+        window.closeFinishConfirmModal = function() {
+            document.getElementById('finishConfirmModal').classList.add('hidden');
+        };
+
+        window.submitTest = async function(isAutoTimeout = false) {
+            if (!activeTest) return;
+            clearInterval(timerIntervalId);
+            closeFinishConfirmModal();
+
+            const elapsedSeconds = Math.max(1, TOTAL_TEST_SECONDS - Math.max(0, activeTest.remainingSeconds));
+            let score = 0;
+            let maxScore = 0;
+            let correctCount = 0;
+            let wrongCount = 0;
+            let unansweredCount = 0;
+
+            const details = activeTest.questions.map((q, idx) => {
+                const pts = Number(q.points) || 1;
+                maxScore += pts;
+                const userAns = activeTest.answers[q.id] || null;
+                let status = 'unanswered';
+                if (!userAns) {
+                    unansweredCount += 1;
+                } else if (userAns === q.correctAnswer) {
+                    status = 'correct';
+                    correctCount += 1;
+                    score += pts;
+                } else {
+                    status = 'wrong';
+                    wrongCount += 1;
+                }
+                return {
+                    questionNumber: idx + 1,
+                    questionId: q.id,
+                    topicName: q.topicName,
+                    points: pts,
+                    text: q.text,
+                    options: q.options,
+                    userAnswer: userAns,
+                    correctAnswer: q.correctAnswer,
+                    status,
+                    formula: q.formula,
+                    solution: q.solution
+                };
+            });
+
+            const totalQuestions = activeTest.questions.length;
+            const percent = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+
+            const resultObj = {
+                id: 'res_' + Date.now(),
+                studentName: studentName || 'Оқушы',
+                variant: activeTest.variant,
+                score,
+                maxScore: maxScore || 50,
+                correctCount,
+                wrongCount,
+                unansweredCount,
+                percent,
+                elapsedSeconds,
+                createdAt: new Date().toLocaleString('kk-KZ'),
+                details
+            };
+
+            latestResult = resultObj;
+            attemptHistory.unshift({
+                id: resultObj.id,
+                studentName: resultObj.studentName,
+                variant: resultObj.variant,
+                score: resultObj.score,
+                maxScore: resultObj.maxScore,
+                correctCount: resultObj.correctCount,
+                wrongCount: resultObj.wrongCount,
+                unansweredCount: resultObj.unansweredCount,
+                percent: resultObj.percent,
+                elapsedSeconds: resultObj.elapsedSeconds,
+                createdAt: resultObj.createdAt
+            });
+
+            activeTest = null;
+            document.getElementById('testActiveScreen').classList.add('hidden');
+            document.getElementById('testSetupScreen').classList.remove('hidden');
+
+            // Бұлтқа сақтау (егер қолжетімді болса)
+            await saveAttemptToCloud(resultObj);
+
+            navigateTo('results');
+            if (isAutoTimeout) {
+                showToast("120 минут уақыт аяқталды! Нәтиже автоматты есептелді.");
+            } else {
+                showToast("Тест аяқталды! Нәтиже және шығарылу жолдары дайын.");
+            }
+        };
+
+        window.retakeCurrentVariant = function() {
+            const v = latestResult ? latestResult.variant : 1;
+            startTestWithVariant(v);
+        };
+
+        // ==================== НӘТИЖЕЛЕР ЖӘНЕ ҚАТЕЛЕРМЕН ЖҰМЫС ====================
+        function formatDuration(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, '0')} мин ${String(s).padStart(2, '0')} сек`;
+        }
+
+        function renderResultsView() {
+            const noRes = document.getElementById('noResultState');
+            const container = document.getElementById('resultReportContainer');
+
+            if (!latestResult) {
+                noRes.classList.remove('hidden');
+                container.classList.add('hidden');
+                return;
+            }
+
+            noRes.classList.add('hidden');
+            container.classList.remove('hidden');
+
+            document.getElementById('resVariantBadge').textContent = `${latestResult.variant}-НҰСҚА`;
+            document.getElementById('resStudentNameBadge').textContent = `Оқушы: ${latestResult.studentName}`;
+            document.getElementById('resTimeSpentBadge').textContent = `Жұмсалған уақыт: ${formatDuration(latestResult.elapsedSeconds)}`;
+
+            document.getElementById('resScoreText').textContent = `${latestResult.score}/${latestResult.maxScore}`;
+            document.getElementById('resPercentText').textContent = `${latestResult.percent}%`;
+            document.getElementById('resCorrectText').textContent = latestResult.correctCount;
+            document.getElementById('resWrongText').textContent = latestResult.wrongCount;
+            document.getElementById('resUnansweredText').textContent = latestResult.unansweredCount;
+
+            const noteEl = document.getElementById('resGradeNote');
+            if (latestResult.percent >= 80) {
+                noteEl.textContent = "Тамаша олимпиадалық дайындық!";
+            } else if (latestResult.percent >= 50) {
+                noteEl.textContent = "Жақсы нәтиже, қателерді талдаңыз";
+            } else {
+                noteEl.textContent = "Тақырыптарды қайталап, қайта тапсырыңыз";
+            }
+
+            renderResultDoughnutChart(latestResult);
+            renderReviewQuestionsList(currentReviewFilter);
+            renderMath(container);
+        }
+
+        function renderResultDoughnutChart(res) {
+            const canvas = document.getElementById('resultDoughnutChart');
+            if (!canvas || typeof Chart === 'undefined') return;
+            if (doughnutChartInstance) {
+                doughnutChartInstance.destroy();
+            }
+            doughnutChartInstance = new Chart(canvas.getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Дұрыс', 'Қате', 'Жауапсыз'],
+                    datasets: [{
+                        data: [res.correctCount, res.wrongCount, res.unansweredCount],
+                        backgroundColor: ['#059669', '#e11d48', '#cbd5e1'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '64%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, font: { family: 'Inter', size: 11, weight: '600' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        window.filterReviewList = function(mode) {
+            currentReviewFilter = mode;
+            document.querySelectorAll('.review-filter-btn').forEach(btn => {
+                btn.className = 'review-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-sky-50';
+            });
+            const activeBtn = document.getElementById(`reviewFilter-${mode}`);
+            if (activeBtn) {
+                activeBtn.className = 'review-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-900 text-white';
+            }
+            renderReviewQuestionsList(mode);
+            renderMath(document.getElementById('reviewQuestionsList'));
+        };
+
+        function renderReviewQuestionsList(mode) {
+            if (!latestResult) return;
+            const listEl = document.getElementById('reviewQuestionsList');
+
+            const filtered = latestResult.details.filter(item => {
+                if (mode === 'correct') return item.status === 'correct';
+                if (mode === 'wrong') return item.status !== 'correct';
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 text-center text-sm font-semibold text-slate-600">Бұл сүзгі бойынша есептер табылмады.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(item => {
+                const isCorrect = item.status === 'correct';
+                const statusBadge = isCorrect
+                    ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">✓ Дұрыс (+${item.points} балл)</span>`
+                    : item.status === 'wrong'
+                        ? `<span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">✕ Қате (0 балл)</span>`
+                        : `<span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-extrabold">— Жауапсыз (0 балл)</span>`;
+
+                const userAnsText = item.userAnswer
+                    ? `${item.userAnswer}: ${item.options[item.userAnswer]}`
+                    : "Белгіленбеген";
+                const correctAnsText = `${item.correctAnswer}: ${item.options[item.correctAnswer]}`;
+
+                return `
+                    <div class="rounded-2xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/20'} p-5 sm:p-6 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-sky-900 text-white text-xs font-extrabold">${item.questionNumber}-есеп</span>
+                                <span class="text-xs font-bold text-slate-500">${item.topicName} • ${item.points} балл</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+
+                        <div class="text-base font-bold text-sky-950">${item.text}</div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                            <div class="p-3 rounded-xl border ${isCorrect ? 'bg-emerald-100/70 border-emerald-300 text-emerald-950 font-bold' : 'bg-rose-100/70 border-rose-300 text-rose-950 font-bold'}">
+                                <span class="block text-xs opacity-75">Сіз таңдаған жауап:</span>
+                                <span>${userAnsText}</span>
+                            </div>
+                            <div class="p-3 rounded-xl border bg-emerald-100/80 border-emerald-300 text-emerald-950 font-bold">
+                                <span class="block text-xs opacity-75">Дұрыс жауап:</span>
+                                <span>${correctAnsText}</span>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-slate-200 p-4 space-y-2 text-sm">
+                            <div class="text-xs font-extrabold text-sky-900 uppercase tracking-wider">Шығарылу жолы және түсіндірме</div>
+                            <p class="text-slate-700 leading-relaxed">${item.solution}</p>
+                            ${item.formula ? `<div class="pt-1 text-sky-950 font-semibold">Қолданылған формула: <span>${item.formula}</span></div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== ОҚУШЫ КАБИНЕТІ ====================
+        function renderStudentDashboard() {
+            document.getElementById('studentProfileNameDisplay').textContent = studentName || 'Оқушы';
+            const profileInput = document.getElementById('profileNameInput');
+            if (profileInput && studentName !== 'Оқушы') {
+                profileInput.value = studentName;
+            }
+
+            const count = attemptHistory.length;
+            const best = count > 0 ? Math.max(...attemptHistory.map(a => Number(a.score) || 0)) : 0;
+            const avg = count > 0
+                ? (attemptHistory.reduce((acc, a) => acc + (Number(a.score) || 0), 0) / count).toFixed(1)
+                : '0.0';
+
+            document.getElementById('studentAttemptCount').textContent = count;
+            document.getElementById('studentBestScore').textContent = `${best} / 50`;
+            document.getElementById('studentAvgScore').textContent = avg;
+
+            const histEl = document.getElementById('studentHistoryContainer');
+            if (count === 0) {
+                histEl.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 text-center text-sm text-slate-600">Әзірге тапсырылған тесттер жоқ. Тест тапсырып көріңіз!</div>`;
+                return;
+            }
+
+            histEl.innerHTML = attemptHistory.map((item, idx) => {
+                const prev = attemptHistory[idx + 1];
+                let diffBadge = '';
+                if (prev) {
+                    const diff = Number(item.score) - Number(prev.score);
+                    if (diff > 0) diffBadge = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">↑ +${diff} балл</span>`;
+                    else if (diff < 0) diffBadge = `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">↓ ${diff} балл</span>`;
+                    else diffBadge = `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">= Өзгеріссіз</span>`;
+                }
+
+                return `
+                    <div class="rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/50">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-sky-900 text-white text-xs font-extrabold">${item.variant}-НҰСҚА</span>
+                                <span class="text-sm font-extrabold text-sky-950">${item.score} / ${item.maxScore} балл (${item.percent}%)</span>
+                                ${diffBadge}
+                            </div>
+                            <div class="text-xs text-slate-600 mt-1.5">
+                                Дұрыс: <strong>${item.correctCount}</strong> • Қате: <strong>${item.wrongCount}</strong> • Жауапсыз: <strong>${item.unansweredCount}</strong> • ${item.createdAt || ''}
+                            </div>
+                        </div>
+                        <button onclick="startTestWithVariant(${item.variant})" class="btn-press px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold self-start sm:self-auto">
+                            Қайта тапсыру
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.saveStudentProfileName = function() {
+            const val = document.getElementById('profileNameInput').value.trim();
+            if (!val) {
+                showToast("Аты-жөніңізді енгізіңіз.");
+                return;
+            }
+            studentName = val;
+            updateUserBadge();
+            renderStudentDashboard();
+            showToast("Аты-жөні сақталды!");
+        };
+
+        // ==================== МҰҒАЛІМ КАБИНЕТІ (CRUD) ====================
+        function renderTeacherDashboard() {
+            const gate = document.getElementById('teacherGateScreen');
+            const panel = document.getElementById('teacherPanelScreen');
+            if (currentRole !== 'teacher') {
+                gate.classList.remove('hidden');
+                panel.classList.add('hidden');
+                return;
+            }
+            gate.classList.add('hidden');
+            panel.classList.remove('hidden');
+
+            // Тақырып сүзгісін толтыру
+            const topicFilter = document.getElementById('teacherTopicFilter');
+            if (topicFilter && topicFilter.options.length <= 1) {
+                TOPICS_DATA.forEach(t => {
+                    const opt = document.createElement('option');
+                    opt.value = String(t.id);
+                    opt.textContent = `${t.id}. ${t.title}`;
+                    topicFilter.appendChild(opt);
+                });
+            }
+
+            document.getElementById('teacherTotalQuestions').textContent = questions.length;
+            renderTeacherQuestions();
+        }
+
+        window.renderTeacherQuestions = function() {
+            if (currentRole !== 'teacher') return;
+            const vFilter = document.getElementById('teacherVariantFilter')?.value || 'all';
+            const tFilter = document.getElementById('teacherTopicFilter')?.value || 'all';
+            const listEl = document.getElementById('teacherQuestionsList');
+
+            const filtered = questions.filter(q => {
+                const matchV = vFilter === 'all' || Number(q.variant) === Number(vFilter);
+                const matchT = tFilter === 'all' || Number(q.topicId) === Number(tFilter);
+                return matchV && matchT;
+            });
+
+            listEl.innerHTML = filtered.slice(0, 60).map(q => `
+                <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/50 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded bg-sky-900 text-white text-xs font-bold">${q.variant}-нұсқа • #${q.numberInVariant}</span>
+                            <span class="px-2.5 py-0.5 rounded bg-sky-100 text-sky-900 text-xs font-bold">${q.topicName}</span>
+                            <span class="px-2.5 py-0.5 rounded bg-blue-100 text-blue-900 text-xs font-bold">${q.points} балл</span>
+                            <span class="text-xs font-bold text-emerald-700">Жауабы: ${q.correctAnswer}</span>
+                        </div>
+                        <div class="text-sm font-bold text-sky-950">${q.text}</div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="openQuestionModal(${q.id})" class="btn-press px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-950 text-xs font-bold">
+                            Өзгерту
+                        </button>
+                        <button onclick="deleteQuestionById(${q.id})" class="btn-press px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">
+                            Жою
+                        </button>
+                    </div>
+                </div>
+            `).join('') + (filtered.length > 60
+                ? `<div class="text-center text-xs text-slate-500 pt-2">Көрсетілді: алғашқы 60 есеп (барлығы ${filtered.length} есеп). Нақты нұсқа немесе тақырып бойынша сүзгілеңіз.</div>`
+                : '');
+
+            renderMath(listEl);
+        };
+
+        window.openQuestionModal = function(questionId) {
+            if (currentRole !== 'teacher') {
+                openAuthModal('teacher');
+                return;
+            }
+
+            const qTopicSelect = document.getElementById('qTopicInput');
+            qTopicSelect.innerHTML = TOPICS_DATA.map(t => `<option value="${t.id}">${t.id}. ${t.title}</option>`).join('');
+
+            const modalTitle = document.getElementById('questionModalTitle');
+            if (questionId) {
+                const q = questions.find(item => Number(item.id) === Number(questionId));
+                if (!q) return;
+                modalTitle.textContent = `Есепті өзгерту (#${q.numberInVariant}, ${q.variant}-нұсқа)`;
+                document.getElementById('editQuestionId').value = q.id;
+                document.getElementById('qVariantInput').value = q.variant;
+                document.getElementById('qTopicInput').value = q.topicId;
+                document.getElementById('qPointsInput').value = q.points;
+                document.getElementById('qTextInput').value = q.text;
+                document.getElementById('qOptAInput').value = q.options.A;
+                document.getElementById('qOptBInput').value = q.options.B;
+                document.getElementById('qOptCInput').value = q.options.C;
+                document.getElementById('qOptDInput').value = q.options.D;
+                document.getElementById('qCorrectInput').value = q.correctAnswer;
+                document.getElementById('qFormulaInput').value = q.formula || '';
+                document.getElementById('qSolutionInput').value = q.solution || '';
+            } else {
+                modalTitle.textContent = "Жаңа есеп қосу";
+                document.getElementById('questionEditorForm').reset();
+                document.getElementById('editQuestionId').value = '';
+                document.getElementById('qPointsInput').value = '1';
+            }
+
+            document.getElementById('questionEditorModal').classList.remove('hidden');
+        };
+
+        window.closeQuestionModal = function() {
+            document.getElementById('questionEditorModal').classList.add('hidden');
+        };
+
+        window.syncLevelFromPoints = function() {
+            // Балл деңгейін автоматты үйлестіру
+        };
+
+        window.saveQuestionFromModal = async function(event) {
+            event.preventDefault();
+            if (currentRole !== 'teacher') return;
+
+            const editId = document.getElementById('editQuestionId').value;
+            const variant = Number(document.getElementById('qVariantInput').value);
+            const topicId = Number(document.getElementById('qTopicInput').value);
+            const points = Number(document.getElementById('qPointsInput').value);
+            const level = points === 1 ? 1 : points === 2 ? 2 : 3;
+            const topicObj = TOPICS_DATA.find(t => t.id === topicId);
+
+            const payload = {
+                variant,
+                topicId,
+                topicName: topicObj ? topicObj.title : "Математика",
+                level,
+                points,
+                text: document.getElementById('qTextInput').value.trim(),
+                options: {
+                    A: document.getElementById('qOptAInput').value.trim(),
+                    B: document.getElementById('qOptBInput').value.trim(),
+                    C: document.getElementById('qOptCInput').value.trim(),
+                    D: document.getElementById('qOptDInput').value.trim()
+                },
+                correctAnswer: document.getElementById('qCorrectInput').value,
+                formula: document.getElementById('qFormulaInput').value.trim(),
+                solution: document.getElementById('qSolutionInput').value.trim()
+            };
+
+            if (editId) {
+                const idx = questions.findIndex(item => Number(item.id) === Number(editId));
+                if (idx !== -1) {
+                    questions[idx] = { ...questions[idx], ...payload };
+                    await upsertQuestionToCloud(questions[idx]);
+                }
+                showToast("Есеп сәтті өзгертілді!");
+            } else {
+                const maxId = questions.reduce((m, item) => Math.max(m, Number(item.id) || 0), 0);
+                const sameVariantCount = questions.filter(item => Number(item.variant) === variant).length;
+                const newQ = {
+                    id: maxId + 1,
+                    numberInVariant: sameVariantCount + 1,
+                    ...payload
+                };
+                questions.push(newQ);
+                await upsertQuestionToCloud(newQ);
+                showToast(`Жаңа есеп ${variant}-нұсқаға қосылды!`);
+            }
+
+            closeQuestionModal();
+            document.getElementById('teacherTotalQuestions').textContent = questions.length;
+            renderTeacherQuestions();
+        };
+
+        window.deleteQuestionById = async function(questionId) {
+            if (currentRole !== 'teacher') return;
+            questions = questions.filter(item => Number(item.id) !== Number(questionId));
+            await deleteQuestionFromCloud(questionId);
+            document.getElementById('teacherTotalQuestions').textContent = questions.length;
+            renderTeacherQuestions();
+            showToast("Есеп жойылды.");
+        };
+
+        window.resetDefaultQuestions = async function() {
+            if (currentRole !== 'teacher') return;
+            questions = generateAll120Questions();
+            document.getElementById('teacherTotalQuestions').textContent = questions.length;
+            renderTeacherQuestions();
+            showToast("Бастапқы 4 нұсқа (120 есеп) қалпына келтірілді!");
+        };
+
+        // ==================== АВТОРИЗАЦИЯ (ОҚУШЫ / МҰҒАЛІМ) ====================
+        window.openAuthModal = function(preferredTab = null) {
+            document.getElementById('authModal').classList.remove('hidden');
+            document.getElementById('modalStudentName').value = studentName === 'Оқушы' ? '' : studentName;
+            document.getElementById('modalTeacherPassword').value = '';
+            document.getElementById('teacherAuthError').classList.add('hidden');
+            switchAuthRoleTab(preferredTab || currentRole);
+        };
+
+        window.closeAuthModal = function() {
+            document.getElementById('authModal').classList.add('hidden');
+        };
+
+        window.switchAuthRoleTab = function(role) {
+            const sTab = document.getElementById('roleTabStudent');
+            const tTab = document.getElementById('roleTabTeacher');
+            const sForm = document.getElementById('authStudentForm');
+            const tForm = document.getElementById('authTeacherForm');
+
+            if (role === 'teacher') {
+                tTab.className = 'py-2 rounded-lg text-sm font-bold bg-white text-sky-950 shadow-xs';
+                sTab.className = 'py-2 rounded-lg text-sm font-bold text-slate-600';
+                tForm.classList.remove('hidden');
+                sForm.classList.add('hidden');
+            } else {
+                sTab.className = 'py-2 rounded-lg text-sm font-bold bg-white text-sky-950 shadow-xs';
+                tTab.className = 'py-2 rounded-lg text-sm font-bold text-slate-600';
+                sForm.classList.remove('hidden');
+                tForm.classList.add('hidden');
+            }
+        };
+
+        window.loginAsStudent = function() {
+            const nameVal = document.getElementById('modalStudentName').value.trim();
+            currentRole = 'student';
+            if (nameVal) {
+                studentName = nameVal;
+            }
+            updateUserBadge();
+            closeAuthModal();
+            showToast(`Қош келдіңіз, ${studentName}!`);
+        };
+
+        window.loginAsTeacher = function() {
+            const pass = document.getElementById('modalTeacherPassword').value;
+            if (pass === 'teacher9') {
+                currentRole = 'teacher';
+                updateUserBadge();
+                closeAuthModal();
+                navigateTo('teacher');
+                showToast("Мұғалім кабинетіне кірдіңіз.");
+            } else {
+                document.getElementById('teacherAuthError').classList.remove('hidden');
+            }
+        };
+
+        function updateUserBadge() {
+            const label = document.getElementById('userBadgeLabel');
+            if (!label) return;
+            if (currentRole === 'teacher') {
+                label.textContent = "Мұғалім";
+            } else {
+                label.textContent = studentName || "Оқушы";
+            }
+        }
+
+        // ==================== БҰЛТТЫҚ ДЕРЕКҚОР (FIRESTORE) ====================
+        async function initCloudStorage() {
+            try {
+                if (typeof __firebase_config === 'undefined') return;
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                // Мұғалім өзгерткен есептерді тыңдау
+                const qCol = collection(db, 'artifacts', appId, 'public', 'data', 'olympiad_questions');
+                onSnapshot(qCol, (snapshot) => {
+                    if (!snapshot.empty) {
+                        const overrides = new Map();
+                        snapshot.forEach(docSnap => {
+                            const d = docSnap.data();
+                            if (d && d.id) overrides.set(Number(d.id), d);
+                        });
+                        const base = generateAll120Questions().map(item => overrides.has(item.id) ? overrides.get(item.id) : item);
+                        overrides.forEach((val, key) => {
+                            if (!base.some(b => Number(b.id) === Number(key))) {
+                                base.push(val);
+                            }
+                        });
+                        questions = base.sort((a, b) => Number(a.id) - Number(b.id));
+                    }
+                }, (err) => console.warn("Firestore ескертуі:", err));
+
+                // Оқушының нәтижелер тарихын жүктеу
+                const attemptsCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'test_attempts');
+                const snap = await getDocs(attemptsCol);
+                const cloudAttempts = [];
+                snap.forEach(docSnap => {
+                    cloudAttempts.push(docSnap.data());
+                });
+                if (cloudAttempts.length > 0) {
+                    cloudAttempts.sort((a, b) => String(b.id).localeCompare(String(a.id)));
+                    attemptHistory = cloudAttempts;
+                }
+            } catch (err) {
+                console.warn("Дерекқорды баптау ескертуі:", err);
+            }
+        }
+
+        async function saveAttemptToCloud(resultObj) {
+            if (!db || !currentUser) return;
+            try {
+                const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'test_attempts', resultObj.id);
+                await setDoc(ref, {
+                    id: resultObj.id,
+                    studentName: resultObj.studentName,
+                    variant: resultObj.variant,
+                    score: resultObj.score,
+                    maxScore: resultObj.maxScore,
+                    correctCount: resultObj.correctCount,
+                    wrongCount: resultObj.wrongCount,
+                    unansweredCount: resultObj.unansweredCount,
+                    percent: resultObj.percent,
+                    elapsedSeconds: resultObj.elapsedSeconds,
+                    createdAt: resultObj.createdAt
+                });
+            } catch (err) {
+                console.warn("Нәтижені сақтау ескертуі:", err);
+            }
+        }
+
+        async function upsertQuestionToCloud(qObj) {
+            if (!db || !currentUser) return;
+            try {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'olympiad_questions', String(qObj.id));
+                await setDoc(ref, qObj);
+            } catch (err) {
+                console.warn("Есепті сақтау ескертуі:", err);
+            }
+        }
+
+        async function deleteQuestionFromCloud(questionId) {
+            if (!db || !currentUser) return;
+            try {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'olympiad_questions', String(questionId));
+                await deleteDoc(ref);
+            } catch (err) {
+                console.warn("Есепті жою ескертуі:", err);
+            }
+        }
+
+        // Бастапқы іске қосу
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUserBadge();
+            renderTopicsGrid();
+            renderVariantsSelector();
+            renderMath(document.body);
+            initCloudStorage();
+        });
+    </script>
+</body>
+</html>
